@@ -731,7 +731,10 @@ createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:
 </style>
 <script>
 (function(){const b=document.querySelector(".to-top"),hero=document.querySelector(".er-hero");let t=false;
-const upd=()=>{t=false;const on=scrollY>hero.offsetHeight*0.9;b.classList.toggle("show",on);b.tabIndex=on?0:-1;};
+const foot=document.querySelector(".er-footer");
+const upd=()=>{t=false;const on=scrollY>hero.offsetHeight*0.9;b.classList.toggle("show",on);b.tabIndex=on?0:-1;
+  const ft=foot.getBoundingClientRect().top;b.style.bottom=Math.max(20,innerHeight-ft+16)+"px";};
+addEventListener("resize",()=>{if(!t){t=true;requestAnimationFrame(upd);}});
 addEventListener("scroll",()=>{if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
 </script>
 
