@@ -686,9 +686,9 @@ createPlexus(document.querySelector('.er-hero .er-plexus'), [{fx:0,fy:0.42,rx:0.
 createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:0.35,ry:0.4},{fx:1,fy:0.45,rx:0.35,ry:0.4}], {density:1,speed:0.6});
 </script>
 <style>
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal{--d:28px;opacity:0;transform:translateY(calc(var(--d) * var(--dir,1)));transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
-@media (max-width:600px){.reveal{transform:translateY(14px);transition-duration:.3s}}
+@media (max-width:600px){.reveal{--d:14px;transition-duration:.3s}}
 .er-tint#work{position:relative;z-index:1}
 .hero-grid{will-change:transform}
 @media print{.reveal{opacity:1!important;transform:none!important}}
@@ -709,7 +709,7 @@ createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:
   const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;
     if(e.isIntersecting){if(!el.classList.contains("in")){el.classList.add("in");shown.set(el,Date.now());}}
     else if(el.classList.contains("in")){const wait=COOLDOWN-(Date.now()-(shown.get(el)||0));
-      clearTimeout(el._rt);el._rt=setTimeout(()=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)el.classList.remove("in");},Math.max(0,wait));}
+      clearTimeout(el._rt);el._rt=setTimeout(()=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){el.style.setProperty("--dir",r.bottom<0?"-1":"1");el.classList.remove("in");}},Math.max(0,wait));}
   }),{rootMargin:"0px 0px -8% 0px"});
   items.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)return;
     el.classList.add("reveal");el.style.transitionDelay=((i%3)*90)+"ms";io.observe(el);});
