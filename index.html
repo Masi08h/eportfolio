@@ -120,6 +120,7 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 
 <style>
 .er-tint{background:var(--er-tint)}
+#work,#about,#resume{position:relative;overflow:hidden}
 .er-section{padding-top:104px;padding-bottom:104px;display:flex;flex-direction:column;gap:20px}
 @media (max-width:600px){.er-section{padding-top:72px;padding-bottom:72px}}
 .sec-lead{color:var(--er-body);max-width:660px}
@@ -156,6 +157,7 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 .er-card:has(.cover:focus-visible){outline:3px solid var(--er-red);outline-offset:4px}
 </style>
 <section class="er-tint" id="work">
+  <canvas class="er-plexus er-plexus--light" aria-hidden="true"></canvas>
   <div class="er-section">
     <span class="er-eyebrow er-eyebrow--red">Selected work</span>
     <h2 class="er-h2">What I did</h2>
@@ -178,6 +180,7 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 .cert{display:block;margin-top:14px;max-width:340px}.cert img{display:block;width:100%;height:auto;border:1px solid var(--er-line);border-radius:4px}.cert span{display:block;margin-top:8px;font-size:16px;font-weight:700;color:var(--er-red)}
 </style>
 <section id="about">
+  <canvas class="er-plexus er-plexus--light" aria-hidden="true"></canvas>
   <div class="er-section">
     <span class="er-eyebrow er-eyebrow--red">About</span>
     <h2 class="er-h2">How I got here</h2>
@@ -194,6 +197,7 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 .resume-meta strong{color:var(--er-ink)}
 </style>
 <section class="er-tint" id="resume">
+  <canvas class="er-plexus er-plexus--light" aria-hidden="true"></canvas>
   <div class="er-section" style="padding-top:72px;padding-bottom:72px">
     <div class="resume-row">
       <div style="display:grid;gap:10px">
@@ -593,7 +597,7 @@ window.addEventListener("hashchange",fromHash); fromHash();
       if (!sets) sets = zones.map((z) => { const g = geo(z); return Array.from({ length: target(g) }, () => spawn(g, false)); });
       ctx.clearRect(0, 0, W, H);
       ctx.lineWidth = 0.9;
-      ctx.strokeStyle = ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.strokeStyle = ctx.fillStyle = opts.stroke ? opts.stroke(ctx, W, H) : 'rgba(255,255,255,0.9)';
       zones.forEach((z, zi) => {
         const g = geo(z), dots = sets[zi], want = target(g);
         if (dots.length > want) dots.length = want;               // zone shrank
@@ -711,6 +715,16 @@ createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:
   }),{rootMargin:"0px 0px -8% 0px"});
   items.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)return;
     el.classList.add("reveal");el.style.transitionDelay=((i%3)*90)+"ms";io.observe(el);});
+})();
+</script>
+
+<script>
+/* Red webbing on the light sections: same behaviour, inverse colours. */
+(function(){
+  const redStroke=(ctx,W,H)=>{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"rgba(195,51,44,.75)");g.addColorStop(.55,"rgba(166,25,46,.75)");g.addColorStop(1,"rgba(142,26,44,.75)");return g;};
+  const px=(sec,list)=>{const h=sec.offsetHeight||1;return list.map(([fx,fy,rx,ry])=>({fx,fy,rx:rx/h,ry:ry/h}));};
+  const plan={work:[[0,0.12,240,200],[1,0.45,240,260],[0,0.85,240,220]],about:[[1,0.12,260,200],[0,0.75,240,240]],resume:[[0.5,1,300,110]]};
+  Object.entries(plan).forEach(([id,z])=>{const sec=document.getElementById(id),cv=sec&&sec.querySelector(".er-plexus--light");if(cv)createPlexus(cv,px(sec,z),{density:0.8,speed:0.5,stroke:redStroke});});
 })();
 </script>
 
