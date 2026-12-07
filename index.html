@@ -211,37 +211,22 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 </section>
 
 <style>
-.resume-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
-@media (max-width:860px){.resume-row{grid-template-columns:minmax(0,1fr);gap:32px}}
-.glance{display:grid;gap:0;background:var(--er-white);border:1px solid var(--er-line);border-radius:var(--er-radius)}
-.glance div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 22px;border-top:1px solid var(--er-line)}
-.glance div:first-child{border-top:0}
-.glance dt{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--er-red);padding-top:3px}
-.glance dd{margin:0;color:var(--er-ink);font-size:17px}
-@media (max-width:600px){.glance div{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 18px}}
+.resume-row{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
 .resume-meta{color:var(--er-body)}
 .resume-meta strong{color:var(--er-ink)}
 </style>
 <section class="er-tint" id="resume">
   <div class="er-section" style="padding-top:72px;padding-bottom:72px">
     <div class="resume-row">
-      <div style="display:grid;gap:22px;justify-items:start">
-        <div style="display:grid;gap:10px">
-          <span class="er-eyebrow er-eyebrow--red">Resume</span>
-          <h2 class="er-h2">My resume</h2>
-          <p class="resume-meta"><strong>Last updated <span id="r-date"></span></strong> <span id="r-age"></span></p>
-        </div>
-        <div style="display:grid;gap:8px;justify-items:start">
-          <a class="er-btn er-btn--red" id="r-pdf" href="#resume">Download PDF</a>
-          <p id="r-note" class="resume-meta" style="font-size:15px"></p>
-        </div>
+      <div style="display:grid;gap:10px">
+        <span class="er-eyebrow er-eyebrow--red">Resume</span>
+        <h2 class="er-h2">My resume</h2>
+        <p class="resume-meta"><strong>Last updated <span id="r-date"></span></strong> <span id="r-age"></span></p>
       </div>
-      <dl class="glance" aria-label="Resume at a glance">
-        <div><dt>Studying</dt><dd>BASc Engineering at UBC, heading for Computer Engineering</dd></div>
-        <div><dt>Design team</dt><dd>Okanagan Marine Robotics, electrical subteam</dd></div>
-        <div><dt>Work</dt><dd>Program Leader, Green Shack (Summer 2026)</dd></div>
-        <div><dt>Skills</dt><dd>Python, C++, Altium, PCB design, Arduino</dd></div>
-      </dl>
+      <div style="display:grid;gap:8px;justify-items:start">
+        <a class="er-btn er-btn--red" id="r-pdf" href="#resume">Download PDF</a>
+        <p id="r-note" class="resume-meta" style="font-size:15px"></p>
+      </div>
     </div>
   </div>
 </section>
