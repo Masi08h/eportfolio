@@ -699,7 +699,8 @@ createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:
   const hero=document.querySelector(".er-hero"), body=document.querySelector(".hero-grid");
   let ticking=false;
   function frame(){ticking=false;const y=window.scrollY,h=hero.offsetHeight;
-    if(y<=h){body.style.transform=`translate3d(0,${(y*0.4).toFixed(1)}px,0)`;body.style.opacity=String(Math.max(0,1-y/(h*0.85)).toFixed(3));}}
+    const start=h*0.35, t=Math.max(0,y-start);
+    if(y<=h){body.style.transform=t?`translate3d(0,${(t*0.4).toFixed(1)}px,0)`:"";body.style.opacity=String(Math.max(0,1-t/(h*0.6)).toFixed(3));}}
   addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
   if(!("IntersectionObserver" in window)) return;
   const items=[...document.querySelectorAll(".er-card,#timeline>div,#facts>div,.resume-row,.er-contact-body>*")];
