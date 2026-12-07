@@ -289,6 +289,29 @@ dialog::backdrop{background:rgba(35,31,32,.55)}
 .fig{margin:22px 0 0}.fig img,.fig video{display:block;width:auto;max-width:100%;max-height:460px;margin:0 auto;height:auto;border-radius:4px;border:1px solid var(--er-line);background:#eee}.fig figcaption{margin-top:8px;font-size:15px;color:var(--er-muted)}
 .yt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:220px;border-radius:4px;background:linear-gradient(135deg,var(--er-red-dark),var(--er-red-bright));color:#fff;font-weight:700;font-size:20px}.yt svg{width:64px;height:64px;fill:none;stroke:#fff;stroke-width:2}.yt:hover{filter:brightness(1.08)}.yt.has-thumb{position:relative;min-height:0;background:#000;overflow:hidden}.yt.has-thumb img{display:block;width:100%;height:auto}.yt.has-thumb svg{position:absolute;left:18px;bottom:18px;width:64px;height:64px;stroke:#fff;fill:rgba(166,25,46,.85)}.yt.has-thumb svg path{fill:#fff}
 .ill{height:240px;display:grid;place-items:center;border-radius:4px;background:linear-gradient(135deg,var(--er-red-dark),var(--er-red-bright))}.ill svg{height:75%;width:auto;stroke:#fff;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.ent{margin-top:34px}
+.ent h3{font-size:22px;font-weight:800;line-height:1.2;padding-bottom:8px;border-bottom:1px solid var(--er-line);margin-bottom:14px}
+.ent h4{font-size:18px;font-weight:700;margin:22px 0 6px}
+.ent p{color:var(--er-body);margin-top:10px}
+.ent ul.req{margin:12px 0 0;padding-left:20px;color:var(--er-body)}.ent ul.req li{margin-top:6px}
+.ent .lbl{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--er-red);margin-top:16px}
+.ent .res{margin-top:10px;padding:12px 16px;background:var(--er-tint);border-left:3px solid var(--er-red);color:var(--er-ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px;align-items:start}
+.figs .fig{margin:0}.figs .fig img{max-height:320px;width:100%;object-fit:contain}
+.figs .fig.cadfig img{background:#232831}
+.mtable{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
+.mtable th,.mtable td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--er-line)}
+.mtable th{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--er-red)}
+.mtable td:last-child,.mtable th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.mtable tr.hl td{font-weight:700;background:var(--er-chip)}
+.mtable caption{caption-side:bottom;text-align:left;margin-top:8px;font-size:15px;color:var(--er-muted)}
+.contrib{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px 20px;margin-top:6px}
+.contrib dt{font-weight:700;color:var(--er-ink)}.contrib dd{margin:0;color:var(--er-body)}
+@media (max-width:560px){.contrib{grid-template-columns:minmax(0,1fr);gap:2px}.contrib dd{margin-bottom:12px}}
+.embed{position:relative;aspect-ratio:16/9;margin-top:16px;border-radius:4px;overflow:hidden;background:#000}.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ent .ph{margin-top:12px;text-align:left}
+.ent .ph strong{display:block;color:var(--er-ink);font-style:normal;margin-bottom:4px}
+dialog.wide{width:min(920px,calc(100% - 24px))}
 .dlg-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .dlg-links a{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:var(--er-radius);font-weight:700;font-size:16px;border:2px solid var(--er-red);color:var(--er-red)}
 </style>
@@ -309,7 +332,7 @@ const PORTFOLIO = {
   monogram: "NH",
   eyebrow: "First-year engineering · UBC",
   eyebrowShort: "First-year eng · UBC",   // shown on phones
-  intro: "I didn't get serious about STEM until grade 12, but I haven't slowed down since. Right now I'm designing a leak sensor PCB for Okanagan Marine Robotics and teaching myself Altium and C++ to do it.",
+  intro: "I've been building things since I was a kid, from recipes to my own PC. Right now I'm designing a leak sensor PCB for Okanagan Marine Robotics and teaching myself Altium and C++ to do it.",
   photo: "nathan.jpg",
   resume: { updated: "2026-09", pdfUrl: "Nathan-Holdsworth-Resume.pdf" },  // updated: "YYYY-MM" or "YYYY-MM-DD"; pdfUrl: Google Drive share link
 
@@ -327,13 +350,161 @@ const PORTFOLIO = {
 
     { id:"apsc-169", slot:"APSC 169", icon:"play", date:"Fall 2026",
       title:"UV light filter for rainwater",
-      summary:"A gutter-mounted UV filter that cleans rainwater. I planned the schedule and produced our final video.",
-      skills:["Project management","Critical path","Video production"], image:"uv-test.jpg", fit:"contain", bg:"#8e232a", links:[],
-      gallery:[{src:"uv-test.jpg", alt:"Two petri dishes side by side. The untreated sample is covered in many small growths; the treated sample has only a few.", caption:"Our test samples: untreated water (left) next to treated water (right)."},
-               {yt:"https://www.youtube.com/watch?v=-WkD2SY2XCQ", thumb:"apsc-video-thumb.jpg", caption:"Our final pitch video, which I produced. Opens on YouTube."}],
-      situation:"Our team of five took the A1 Water Resilience challenge. We designed a UV-C filter that attaches to a roof gutter so people who can't rely on Canada's current water infrastructure can collect and clean rainwater.",
-      did:"I built the team's Gantt chart and worked out the critical path for our implementation plan. I produced our final pitch video as an interview-style piece, with title cards that introduce each teammate and their role and on-screen questions from the interviewer.",
-      result:"In our test, the treated sample grew far less than the untreated one.", reflection:"Making the Gantt chart showed me which tasks couldn't slip, which mattered a lot on a team that split up the reports and put them together at the end. Producing the video was my favourite part; it's a different kind of engineering problem when the goal is getting someone to care about clean water in under five minutes. Next time I'd share the schedule in week one so everyone could plan around it." },
+      summary:"A UV-C filter that makes stored rainwater safe to drink. I built our decision matrix, risk assessment and schedules, and narrated and edited our video.",
+      skills:["Decision matrix","Risk assessment","Critical path","Video production"], image:"uv-test.jpg", fit:"contain", bg:"#8e232a", links:[],
+      gallery:[{yt:"https://www.youtube.com/watch?v=-WkD2SY2XCQ", thumb:"apsc-video-thumb.jpg", caption:"Our final pitch video, which I narrated and edited. Opens on YouTube."}],
+      situation:"Our team of five took the A1 Water Resilience challenge. We designed a UV-C filter that treats rainwater a household has already collected, so homes off city water can drink it safely.",
+      did:"I built our weighted decision matrix, the risk assessment and both Gantt charts, and I narrated and edited our final video. The full breakdown is below.",
+      result:"Five seconds of UV-C light left about 97% fewer bacteria in our test, and we built a working pipe prototype.", reflection:"",
+      // Project entry: fill any "" below and the dashed slot on the page is replaced.
+      entry: {
+        "need": {
+          "text": "Shrinking snowpacks and longer dry summers make water less reliable in places like the Okanagan. Homes that aren't on a city water system depend on the water they store, like rainwater, and stored water can carry bacteria. Our need statement: households in small drought-prone communities need a way to make stored water safe to drink during long dry periods.",
+          "list": [
+            "Kill at least 95% of the bacteria in the water.",
+            "Deliver a UV dose of at least 40 mJ/cm², the NSF/ANSI 55 Class A standard for certified systems.",
+            "Filter the water below 1 NTU of turbidity first, because particles can hide bacteria from the light.",
+            "Be something one household can install, built on a $100 prototype budget."
+          ]
+        },
+        "ideas": {
+          "text": "We used C-Sketch: each of us drew an idea for five minutes, then passed it on for the next person to build on. Then we pushed the problem to extremes to question our assumptions. That gave us 12 ideas, from cloud seeding to a water train network. We screened them down to 8 and scored them in a weighted decision matrix on eight criteria, with water safety weighted highest at 20%.",
+          "images": [
+            {
+              "src": "uv-sketch-pipe.jpg",
+              "alt": "Hand sketch of a long pipe with a UV light running down its centre, water in at the top left and out at the bottom right.",
+              "caption": "C-Sketch of the UV filter: water flows through a pipe past a UV light."
+            },
+            {
+              "src": "uv-sketch-gutter.jpg",
+              "alt": "Hand sketch of a house whose gutter drains through a filter screen into an underground reservoir.",
+              "caption": "C-Sketch of a gutter filter: rain runs from the gutter through a filter screen into an underground reservoir."
+            }
+          ],
+          "table": {
+            "head": [
+              "Solution",
+              "Score (out of 5)"
+            ],
+            "rows": [
+              [
+                "Water train network",
+                "4.36"
+              ],
+              [
+                "Ocean water filtration",
+                "4.12"
+              ],
+              [
+                "UV light filter",
+                "4.06"
+              ],
+              [
+                "Gutter system filter",
+                "3.90"
+              ]
+            ],
+            "caption": "Top four solutions in our weighted decision matrix."
+          },
+          "after": "UV ranked third, and moved up to second when we tested different weights. It was the top option a single household could install, and unlike a gutter screen it actually kills bacteria, so we chose it."
+        },
+        "iterations": [
+          {
+            "name": "Prototype 1: does UV light actually clean water?",
+            "text": "Before building anything, we tested our riskiest assumption. We left rainwater sitting for a couple of weeks, shone a 254 nm UV-C aquarium lamp on 250 mL of it for 5 seconds, then grew treated and untreated samples on agar plates for 72 hours.",
+            "result": "The untreated plate grew 340 bacterial colonies and the treated one grew 11, about 97% fewer. That beat our 95% target, but only in still water.",
+            "images": [
+              {
+                "src": "uv-test.jpg",
+                "alt": "Two petri dishes side by side. The untreated sample on the left is covered in growths; the treated sample on the right has only a few.",
+                "caption": "Untreated (left, 340 colonies) and treated (right, 11 colonies) after 72 hours."
+              }
+            ]
+          },
+          {
+            "name": "Prototype 2: CAD model of a flow-through chamber",
+            "text": "Real water flows past the lamp, so how long it spends in the light matters. We drew a flow-through chamber in AutoCAD to set the tube diameter, the lamp's position on the centre axis and the gap between the lamp and the wall.",
+            "result": "We didn't build it because of time and budget, but its dimensions went straight into prototype 3.",
+            "images": [
+              {
+                "src": "uv-cad-iso.png",
+                "alt": "Isometric wireframe of a tube with flanged ends and a rectangular lamp along its axis.",
+                "caption": "Isometric view: the lamp sits along the centre of the tube."
+              },
+              {
+                "src": "uv-cad-dims.png",
+                "alt": "Dimensioned top view of the chamber showing its length, width and the lamp's position.",
+                "caption": "Dimensioned top view, with water flowing left to right."
+              },
+              {
+                "src": "uv-cad-front.png",
+                "alt": "Front view: two circles for the tube wall with a rectangle for the lamp in the middle.",
+                "caption": "Front view: the gap between the lamp and the tube wall."
+              },
+              {
+                "src": "uv-cad-top.png",
+                "alt": "Side view of the lamp and its mounting line.",
+                "caption": "Lamp and mount."
+              }
+            ]
+          },
+          {
+            "name": "Prototype 3: a lamp inside a pipe",
+            "text": "We put a 254 nm UV-C lamp inside a plastic pipe, using the sizes from the CAD model, so water is treated as it passes the lamp. The pipe also keeps the UV light contained. Our $100 budget limited which lamps we could buy, and our riskiest assumption was that a lamp this size would slow the flow.",
+            "result": "It shows the layout works physically. Measuring how well it disinfects flowing water is the next step.",
+            "images": [
+              {
+                "src": "uv-proto-inside.jpg",
+                "alt": "Looking into the end of a black pipe lit bright blue by a UV-C lamp mounted along its centre.",
+                "caption": "Looking down the pipe with the UV-C lamp on."
+              },
+              {
+                "src": "uv-proto-pipe.jpg",
+                "alt": "A black plastic pipe about the length of a forearm lying on carpet, with the lamp's cable coming out one end.",
+                "caption": "The finished prototype. The lamp's cable runs out one end."
+              }
+            ]
+          }
+        ],
+        "limits": "We only tested still water. Next, we'd build a sealed flow-through version, measure the UV dose at household flow rates, and add the safety parts from my risk assessment: a UV sensor with a shut-off valve, and a sediment pre-filter.",
+        "contribution": [
+          [
+            "Report 1",
+            "I wrote the problem identification."
+          ],
+          [
+            "Report 2",
+            "I built the Gantt chart for our design schedule."
+          ],
+          [
+            "Report 3",
+            "I built the weighted decision matrix: how each criterion is measured, the weights and why, and the sample calculation. While checking the math I found a missing term in our screening spreadsheet that moved ocean filtration from seventh to second."
+          ],
+          [
+            "Report 4",
+            "I did the risk assessment: 25 risks rated on a 5 × 5 likelihood and severity plot. The worst was the lamp fading while it still glows, so nobody notices. Adding a UV sensor that closes a shut-off valve brought it down from Extreme to Medium."
+          ],
+          [
+            "Report 5",
+            "I built the implementation Gantt chart and critical path: about 23.5 months from certification to the first installed homes, with certification, funding and manufacturing on the critical path."
+          ],
+          [
+            "Video",
+            "I narrated and edited our final pitch video."
+          ],
+          [
+            "Team",
+            "I took our meeting minutes and wrote the Report 5 task split."
+          ]
+        ],
+        "reflection": {
+          "video": "",
+          "what": "",
+          "sowhat": "",
+          "nowwhat": "",
+          "gap": ""
+        }
+      } },
 
     { id:"lift-and-coast", slot:"BC Hacks", icon:"car", date:"2026",
       title:"Lift-and-Coast",
@@ -484,6 +655,35 @@ P.facts.forEach(f=>{
   else{a.removeAttribute("href");a.setAttribute("role","link");a.setAttribute("aria-disabled","true");a.style.opacity=".5";a.style.cursor="not-allowed";$("r-note").textContent="PDF link coming soon.";}
 })();
 
+/* project entry (APSC 169 ePortfolio) */
+const EH={
+  need:"The need statement and design requirements.",
+  video:"Paste your reflection video's YouTube link into entry.reflection.video.",
+  what:"What did you do on this project? Your own actions, in a few sentences.",
+  sowhat:"So what? Why did it matter, and what did you learn from it?",
+  nowwhat:"Now what? What will you do differently or next because of it?",
+  gap:"Information gap: what do you still need to learn or find out?",
+  img:"Add a photo, sketch or screenshot with a one-line caption."
+};
+const slot=(title,hint)=>`<div class="ph"><strong>${esc(title)}</strong>${esc(hint)}</div>`;
+const figs=(list,cls)=>list&&list.length?`<div class="figs">${list.map(g=>`<figure class="fig${/\.png$/.test(g.src)&&/cad/.test(g.src)?" cadfig":""}"><img src="${esc(g.src)}" alt="${esc(g.alt||"")}" loading="lazy">${g.caption?`<figcaption>${esc(g.caption)}</figcaption>`:""}</figure>`).join("")}</div>`:slot("Images",EH.img);
+const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:"";};
+const para=(t,title,hint)=>t?`<p>${esc(t)}</p>`:slot(title,hint);
+function renderEntry(e){
+  const n=e.need||{}, ideas=e.ideas||{}, rf=e.reflection||{};
+  let h="";
+  h+=`<section class="ent"><h3>The problem</h3>${para(n.text,"Need statement",EH.need)}${n.list&&n.list.length?`<div class="lbl">Design requirements</div><ul class="req">${n.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</section>`;
+  h+=`<section class="ent"><h3>Ideas we considered</h3>${para(ideas.text,"Ideation","How you came up with ideas and narrowed them down.")}${figs(ideas.images)}`+
+     (ideas.table?`<table class="mtable"><caption>${esc(ideas.table.caption||"")}</caption><thead><tr>${ideas.table.head.map(x=>`<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${ideas.table.rows.map(rw=>`<tr${/UV/.test(rw[0])?' class="hl"':""}>${rw.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:"")+
+     (ideas.after?`<p>${esc(ideas.after)}</p>`:"")+`</section>`;
+  h+=`<section class="ent"><h3>Design iterations</h3>${(e.iterations||[]).map(it=>`<h4>${esc(it.name)}</h4>${para(it.text,"What you tried","What this version was and why you made it.")}${it.result?`<div class="res">${esc(it.result)}</div>`:""}${figs(it.images)}`).join("")}${e.limits?`<h4>Limits and next steps</h4><p>${esc(e.limits)}</p>`:""}</section>`;
+  h+=`<section class="ent"><h3>My contribution</h3>${e.contribution&&e.contribution.length?`<dl class="contrib">${e.contribution.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join("")}</dl>`:slot("Your part","List what you personally did.")}</section>`;
+  const id=ytId(rf.video);
+  h+=`<section class="ent"><h3>Reflection</h3>${id?`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="My reflection video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:slot("Reflection video",EH.video)}`+
+     [["What","what"],["So what","sowhat"],["Now what","nowwhat"],["Information gap","gap"]].map(([t,k])=>rf[k]?`<h4>${t}</h4><p>${esc(rf[k])}</p>`:slot(t,EH[k])).join("")+`</section>`;
+  return h;
+}
+
 /* story dialog */
 const dlg=$("dlg"); let opener=null;
 let FIN=false;
@@ -492,7 +692,8 @@ function openStory(id,from){
   const p=P.projects.find(x=>x.id===id); if(!p) return; FIN=filled(p);
   $("dlg-kicker").textContent=p.slot+(p.date?" · "+p.date:"");
   $("dlg-title").textContent=p.title||"Empty slot: "+p.slot;
-  $("dlg-body").innerHTML=`<dl class="star">${row("Situation",p.situation,HINTS.situation)}${row("What I did",p.did,HINTS.did)}${row("Result",p.result,HINTS.result)}${row("Reflection",p.reflection,HINTS.reflection)}</dl>`+
+  dlg.classList.toggle("wide",!!p.entry);
+  $("dlg-body").innerHTML=`<dl class="star">${row("Situation",p.situation,HINTS.situation)}${row("What I did",p.did,HINTS.did)}${row("Result",p.result,HINTS.result)}${row("Reflection",p.reflection,HINTS.reflection)}</dl>`+(p.entry?renderEntry(p.entry)+`<section class="ent"><h3>Our team's final video</h3></section>`:"")+
     ((p.gallery&&p.gallery.length)?p.gallery.map(g=>`<figure class="fig">${g.svg?`<div class="ill" aria-hidden="true">${ICONS[g.svg]}</div>`:g.yt?`<a class="yt${g.thumb?" has-thumb":""}" href="${esc(g.yt)}" aria-label="Watch our final pitch video on YouTube">${g.thumb?`<img src="${esc(g.thumb)}" alt="">`:""}<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M19 15l14 9-14 9z"/></svg>${g.thumb?"":"<span>Watch the video on YouTube</span>"}</a>`:g.video?`<video src="${esc(g.video)}" poster="${esc(g.poster||"")}" controls muted playsinline></video>`:`<img src="${esc(g.src)}" alt="${esc(g.alt||"")}">`}${g.caption?`<figcaption>${esc(g.caption)}</figcaption>`:""}</figure>`).join(""):(filled(p)?"":`<div class="ph">${HINTS.image}</div>`))+
     (p.links.length?`<div class="dlg-links">${p.links.map(l=>`<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div>`:"");
   opener=from||document.querySelector(`[data-story="${id}"]`);
