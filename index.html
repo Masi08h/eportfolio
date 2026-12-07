@@ -336,8 +336,8 @@ const PORTFOLIO = {
     { date:"Fall 2026", title:"UBC, BASc Engineering", text:"General first year, heading for Computer Engineering. Joined Okanagan Marine Robotics' electrical subteam." },
     { date:"Summer 2026", title:"Program Leader, Green Shack", text:"Ran a City of Edmonton day camp and earned a return offer." },
     { date:"Spring 2026", title:"IB Diploma, Honours with Distinction", text:"Ross Sheppard High School, with Math and Physics. Applied to engineering with a 97% average." },
-    { date:"2024 to 2026", title:"Rugby captain, D1 basketball and coaching", text:"Two seasons as rugby captain, center for TNBA's D1 team in grades 10 and 11, and coached junior high basketball." },
-    { date:"2025", title:"Harvard CS50P certificate", text:"Nine Python problem sets and a final project. I finished the ten-week course in two weeks." }
+    { date:"2025", title:"Harvard CS50P certificate", text:"Nine Python problem sets and a final project. I finished the ten-week course in two weeks." },
+    { date:"2024 to 2026", title:"Rugby captain, D1 basketball and coaching", text:"Two seasons as rugby captain, center for TNBA's D1 team in grades 10 and 11, and coached junior high basketball." }
   ],
 
   facts: [
@@ -711,6 +711,10 @@ createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:
     else if(el.classList.contains("in")){const wait=COOLDOWN-(Date.now()-(shown.get(el)||0));
       clearTimeout(el._rt);el._rt=setTimeout(()=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){el.style.setProperty("--dir",r.bottom<0?"-1":"1");el.classList.remove("in");}},Math.max(0,wait));}
   }),{rootMargin:"0px 0px -8% 0px"});
+  let dirTick=false;
+  addEventListener("scroll",()=>{if(dirTick)return;dirTick=true;requestAnimationFrame(()=>{dirTick=false;
+    for(const el of items){if(!el.classList.contains("reveal")||el.classList.contains("in"))continue;
+      const r=el.getBoundingClientRect();el.style.setProperty("--dir",r.bottom<0?"-1":"1");}});},{passive:true});
   items.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)return;
     el.classList.add("reveal");el.style.transitionDelay=((i%3)*90)+"ms";io.observe(el);});
 })();
