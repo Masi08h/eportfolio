@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan Holdsworth ePortfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: red hero with webbing, tinted bento of project slots, white about + timeline, resume band, red contact with webbing. Content lives in the PORTFOLIO object at the bottom; empty slots show as dashed "To fill" placeholders. */
+:root{--er-red:#A6192E;--er-red-bright:#C8102E;--er-red-dark:#7A0F1F;--er-ink:#231F20;--er-body:#4A4446;--er-muted:#6B6466;--er-line:#E4DFDF;--er-tint:#F5F2F2;--er-chip:#F5E3E5;--er-white:#FFFFFF;--er-max:1240px;--er-radius:3px;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--er-ink);background:var(--er-white);font-size:18px;line-height:1.55}
+a{color:inherit;text-decoration:none}p{margin:0}h1,h2,h3{margin:0;text-wrap:balance}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+<style>.skip{position:absolute;left:16px;top:-60px;z-index:50;background:#fff;color:var(--er-red);font-weight:700;padding:12px 18px;border-radius:3px}.skip:focus{top:16px}</style>
+
+<style>
+.er-eyebrow{display:block;font-size:15px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.er-eyebrow--red{color:var(--er-red)}
+.er-h1{font-size:clamp(44px,7vw,84px);line-height:1;font-weight:800;letter-spacing:-.02em;max-width:900px}
+.er-h2{font-size:clamp(34px,4.5vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.er-lead{font-size:21px;line-height:1.45;max-width:640px}
+.er-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 28px;border-radius:var(--er-radius);font:700 17px/1.1 "Source Sans 3",system-ui,sans-serif;border:0;cursor:pointer}
+.er-btn--on-red{background:var(--er-white);color:var(--er-red)}
+.er-btn--outline-light{border:2px solid var(--er-white);padding:12px 26px;color:var(--er-white);background:none;font-weight:600}
+.er-btn--red{background:var(--er-red);color:var(--er-white)}
+.er-btn--red:hover{background:var(--er-red-dark)}
+.er-hero,.er-contact{position:relative;overflow:hidden;background:var(--er-red);color:var(--er-white)}
+.er-hero{min-height:680px;display:flex;flex-direction:column}
+.er-plexus{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.er-nav,.er-hero-body,.er-contact-body,.er-section{position:relative;width:100%;max-width:var(--er-max);margin:0 auto;padding-left:40px;padding-right:40px}
+@media (max-width:600px){.er-nav,.er-hero-body,.er-contact-body,.er-section{padding-left:20px;padding-right:20px}}
+.er-nav{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.er-nav-links{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;font-size:17px;font-weight:600}
+.er-nav-links a:not(.er-btn){padding:10px 6px;min-width:44px;text-align:center}
+.er-lockup{display:flex;align-items:center;gap:14px;line-height:1.15}
+.er-monogram{width:40px;height:48px;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-weight:700}
+.er-hero-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;padding-top:32px;padding-bottom:96px}
+.er-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-grid{flex-direction:row!important;align-items:center;justify-content:space-between;gap:48px}
+.hero-text{display:flex;flex-direction:column;gap:26px;min-width:0;flex:1}
+.hero-photo{flex:none;width:260px;aspect-ratio:4/5;border-radius:4px;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo.empty{border:2px dashed rgba(255,255,255,.7);display:grid;place-items:center;text-align:center;color:#fff;font-weight:700;padding:16px}
+.hero-photo.empty b{display:block;font-size:56px;line-height:1;font-weight:800}
+
+.eb-short{display:none}
+@media (max-width:600px){
+  .eb-long{display:none}.eb-short{display:inline}
+  .er-nav{padding-top:20px;padding-bottom:12px;gap:12px}
+  .er-nav-links{gap:4px 12px;font-size:16px}
+  .er-nav-links .er-btn{padding:10px 16px;font-size:16px;min-height:44px}
+  .er-hero{min-height:0}
+  .er-hero-body{padding-bottom:64px;padding-top:20px}
+}
+@media (max-width:860px){
+  .hero-grid{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:20px 16px;align-items:center;align-content:center}
+  .hero-text{display:contents}
+  #h-eyebrow{grid-column:1;grid-row:1;align-self:end}
+  #h-name{grid-column:1;grid-row:2;align-self:start}
+  .hero-photo{grid-column:2;grid-row:1/span 2;width:104px;align-self:center}
+  #h-intro,.hero-text .er-actions{grid-column:1/-1}
+}
+@media (max-width:420px){.hero-photo{width:84px}}
+
+.fill-light{border:1.5px dashed rgba(255,255,255,.7);border-radius:4px;padding:10px 14px;color:rgba(255,255,255,.92)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:#FFF1D6;color:#7A4B00;vertical-align:middle}
+</style>
+<section class="er-hero" id="top">
+  <canvas class="er-plexus" aria-hidden="true"></canvas>
+  <nav class="er-nav" aria-label="Main">
+    <a class="er-lockup" href="#top">
+      <span class="er-monogram" id="h-mono">NH</span>
+      <span><strong id="h-name-small">Nathan Holdsworth</strong><br>ePortfolio</span>
+    </a>
+    <div class="er-nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#resume">Resume</a>
+      <a class="er-btn er-btn--on-red" href="#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="er-hero-body hero-grid"><div class="hero-text">
+    <span class="er-eyebrow" id="h-eyebrow">Engineering · UBC Okanagan</span>
+    <h1 class="er-h1" id="h-name">Nathan Holdsworth</h1>
+    <div id="h-intro"></div>
+    <div class="er-actions">
+      <a class="er-btn er-btn--on-red" href="#work">See my work</a>
+      <a class="er-btn er-btn--outline-light" href="#resume">Resume</a>
+    </div>
+  </div><div class="hero-photo" id="h-photo"></div></div>
+</section>
+
+<style>
+.er-tint{background:var(--er-tint)}
+.er-section{padding-top:104px;padding-bottom:104px;display:flex;flex-direction:column;gap:20px}
+@media (max-width:600px){.er-section{padding-top:72px;padding-bottom:72px}}
+.sec-lead{color:var(--er-body);max-width:660px}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.span2{grid-column:span 2}
+@media (max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wide{grid-column:1/-1}
+@media (min-width:700px){.er-card.wide{flex-direction:row}.er-card.wide .panel{width:38%;height:auto;min-height:200px;flex:none}}
+@media (max-width:620px){.bento{grid-template-columns:minmax(0,1fr)}.span2{grid-column:auto}}
+.er-card{background:var(--er-white);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;min-width:0;position:relative;transition:transform .15s ease,box-shadow .15s ease}
+.er-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(35,31,32,.08)}
+.er-card.empty{background:transparent;border:1.5px dashed #CDBFC1}
+.panel{background:linear-gradient(135deg,var(--er-red-dark),var(--er-red-bright));height:150px;display:grid;place-items:center;color:#fff}
+.span2 .panel{height:200px}
+.er-card.span2 .panel.media,.er-card.span2 .panel{flex:1 1 auto;min-height:200px;height:auto;position:relative}.er-card.span2 .panel.media img{position:absolute;inset:0}.er-card.span2 .card-body{flex:0 0 auto}
+@media (max-width:620px){.er-card.span2 .panel{min-height:150px}}
+.panel svg{height:74%;max-width:92%;width:auto;stroke:#fff;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.empty .panel{background:repeating-linear-gradient(135deg,#F0E6E7 0 10px,#F7F0F1 10px 20px);color:var(--er-muted)}
+.empty .panel svg{stroke:var(--er-red);opacity:.55}
+.panel.media{display:block;background:#e9e6e6;position:relative}.vbadge{position:absolute;left:12px;bottom:12px;background:rgba(35,31,32,.85);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:3px;letter-spacing:.02em}.panel img,.panel video{display:block;width:100%;height:100%;object-fit:cover}
+.er-card.wide .panel.media{height:auto;position:relative;min-height:240px}.er-card.wide .panel.media img{position:absolute;inset:0}
+.card-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body .er-eyebrow{font-size:13px;letter-spacing:.14em}
+.card-body h3{font-size:25px;line-height:1.15;font-weight:700}
+.card-body p{color:var(--er-body);font-size:17px}
+.empty .card-body h3{color:var(--er-muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.er-chip{font-size:14px;font-weight:600;background:var(--er-chip);color:var(--er-red-dark);padding:5px 12px;border-radius:99px}
+.er-chip.ghost{background:none;border:1.5px dashed #CDBFC1;color:var(--er-muted)}
+.er-chip--outline{background:none;border:1.5px solid var(--er-red);color:var(--er-red);padding:7px 15px}
+.more{font-weight:700;color:var(--er-red);font-size:16px;padding-top:8px}
+.cover{position:absolute;inset:0;background:none;border:0;cursor:pointer;border-radius:4px}
+.cover:focus-visible{outline:none}
+.er-card:has(.cover:focus-visible){outline:3px solid var(--er-red);outline-offset:4px}
+</style>
+<section class="er-tint" id="work">
+  <div class="er-section">
+    <span class="er-eyebrow er-eyebrow--red">Selected work</span>
+    <h2 class="er-h2">What I did</h2>
+    <p class="sec-lead">Each card opens the full story: the situation, what I did, the result and what I learned.</p>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;margin-top:20px}
+@media (max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:40px}}
+.er-timeline{border-left:3px solid var(--er-red);padding-left:26px;display:grid;gap:24px}
+.tl-date{font-size:15px;color:var(--er-muted);font-weight:600}
+.tl-title{font-size:20px;font-weight:700;line-height:1.25}
+.tl-text{color:var(--er-body);font-size:17px}
+.tl-empty .tl-title,.tl-empty .tl-text{color:var(--er-muted)}
+.facts{display:grid;gap:26px}
+.facts h3{font-size:24px;font-weight:700;margin-bottom:10px}
+.facts .chips{margin-top:0;padding-top:0}
+.cert{display:block;margin-top:14px;max-width:340px}.cert img{display:block;width:100%;height:auto;border:1px solid var(--er-line);border-radius:4px}.cert span{display:block;margin-top:8px;font-size:16px;font-weight:700;color:var(--er-red)}
+</style>
+<section id="about">
+  <div class="er-section">
+    <span class="er-eyebrow er-eyebrow--red">About</span>
+    <h2 class="er-h2">How I got here</h2>
+    <div class="about">
+      <div class="er-timeline" id="timeline"></div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.resume-row{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.resume-meta{color:var(--er-body)}
+.resume-meta strong{color:var(--er-ink)}
+</style>
+<section class="er-tint" id="resume">
+  <div class="er-section" style="padding-top:72px;padding-bottom:72px">
+    <div class="resume-row">
+      <div style="display:grid;gap:10px">
+        <span class="er-eyebrow er-eyebrow--red">Resume</span>
+        <h2 class="er-h2">My resume</h2>
+        <p class="resume-meta"><strong>Last updated <span id="r-date"></span></strong> <span id="r-age"></span></p>
+      </div>
+      <div style="display:grid;gap:8px;justify-items:start">
+        <a class="er-btn er-btn--red" id="r-pdf" href="#resume">Download PDF</a>
+        <p id="r-note" class="resume-meta" style="font-size:15px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.er-contact-body{padding-top:120px;padding-bottom:120px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
+@media (max-width:600px){.er-contact .er-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}.er-contact .er-btn{width:100%}}
+.er-footer{background:var(--er-red-dark);color:var(--er-white);padding:22px 40px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:15px}
+</style>
+<section class="er-contact" id="contact">
+  <canvas class="er-plexus" aria-hidden="true"></canvas>
+  <div class="er-contact-body">
+    <span class="er-eyebrow">Contact</span>
+    <h2 class="er-h2">Let's build something.</h2>
+    <p class="er-lead" style="text-wrap:balance">Email is the fastest way to reach me.</p>
+    <div class="er-actions" style="justify-content:center">
+      <a class="er-btn er-btn--on-red" id="c-email" href="mailto:masi.holdsworth@gmail.com">Email me</a>
+      <a class="er-btn er-btn--outline-light" id="c-linkedin" href="https://www.linkedin.com/in/nathan-holdsworth-71683b439/">LinkedIn</a>
+      <a class="er-btn er-btn--outline-light" id="c-github" href="https://github.com/Masi08h">GitHub</a>
+    </div>
+    <p style="font-size:17px" id="c-email-text">masi.holdsworth@gmail.com</p>
+  </div>
+</section>
+<footer class="er-footer"><span>Nathan Holdsworth · Kelowna, BC</span><span>APSC 169 ePortfolio · December 2026</span></footer>
+
+<style>
+dialog{width:min(780px,calc(100% - 24px));max-height:calc(100% - 48px);padding:0;border:0;border-radius:4px;background:var(--er-white);color:var(--er-ink);box-shadow:0 24px 60px rgba(35,31,32,.25)}
+dialog::backdrop{background:rgba(35,31,32,.55)}
+.dlg{padding:0 32px 32px}
+.dlg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid var(--er-red);padding:28px 0 18px;position:sticky;top:0;z-index:2;background:var(--er-white)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--er-red)}
+.dlg h2{font-size:30px;line-height:1.1;font-weight:800;margin-top:6px}
+.x{min-width:44px;min-height:44px;border-radius:var(--er-radius);border:2px solid var(--er-red);background:none;color:var(--er-red);font:700 20px/1 "Source Sans 3",sans-serif;cursor:pointer}
+.star{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px 22px;margin:22px 0 0}
+.star dt{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--er-red);padding-top:3px}
+.star dd{margin:0;color:var(--er-body)}
+.star dd.hint{color:var(--er-muted);font-style:italic;border-left:2px dashed #CDBFC1;padding-left:12px}
+@media (max-width:560px){.star{grid-template-columns:minmax(0,1fr);gap:2px}.star dd{margin-bottom:14px}.dlg{padding:0 22px 22px}.dlg-top{padding-top:20px}.dlg h2{font-size:24px}}
+.ph{margin-top:22px;border:1.5px dashed #CDBFC1;border-radius:4px;padding:26px;text-align:center;color:var(--er-muted);font-size:15px}
+.fig{margin:22px 0 0}.fig img,.fig video{display:block;width:auto;max-width:100%;max-height:460px;margin:0 auto;height:auto;border-radius:4px;border:1px solid var(--er-line);background:#eee}.fig figcaption{margin-top:8px;font-size:15px;color:var(--er-muted)}
+.yt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:220px;border-radius:4px;background:linear-gradient(135deg,var(--er-red-dark),var(--er-red-bright));color:#fff;font-weight:700;font-size:20px}.yt svg{width:64px;height:64px;fill:none;stroke:#fff;stroke-width:2}.yt:hover{filter:brightness(1.08)}.yt.has-thumb{position:relative;min-height:0;background:#000;overflow:hidden}.yt.has-thumb img{display:block;width:100%;height:auto}.yt.has-thumb svg{position:absolute;left:18px;bottom:18px;width:64px;height:64px;stroke:#fff;fill:rgba(166,25,46,.85)}.yt.has-thumb svg path{fill:#fff}
+.ill{height:240px;display:grid;place-items:center;border-radius:4px;background:linear-gradient(135deg,var(--er-red-dark),var(--er-red-bright))}.ill svg{height:75%;width:auto;stroke:#fff;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.dlg-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.dlg-links a{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:var(--er-radius);font-weight:700;font-size:16px;border:2px solid var(--er-red);color:var(--er-red)}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg">
+    <div class="dlg-top"><div><div class="kicker" id="dlg-kicker"></div><h2 id="dlg-title"></h2></div><button class="x" type="button" id="dlg-close" aria-label="Close">×</button></div>
+    <div id="dlg-body"></div>
+  </div>
+</dialog>
+
+<script>
+/* ============================================================
+   FILL THIS IN. Everything on the page comes from this object.
+   Leave a field empty ("") and the page shows a dashed "To fill" slot with a hint.
+   ============================================================ */
+const PORTFOLIO = {
+  name: "Nathan Holdsworth",
+  monogram: "NH",
+  eyebrow: "First-year engineering · UBC Okanagan",
+  eyebrowShort: "First-year eng · UBCO",   // shown on phones
+  intro: "I didn't get serious about STEM until grade 12, but I haven't slowed down since. Right now I'm designing a leak sensor PCB for Okanagan Marine Robotics and teaching myself Altium and C++ to do it.",
+  photo: "nathan.jpg",
+  resume: { updated: "2026-09", pdfUrl: "Nathan-Holdsworth-Resume.pdf" },  // updated: "YYYY-MM" or "YYYY-MM-DD"; pdfUrl: Google Drive share link
+
+  // Order = importance. The first card is featured (wide). id becomes the link: yoursite#id
+  // Leave a field "" and the page shows a dashed prompt for it.
+  projects: [
+    { id:"leak-sensor", slot:"OKMR design team", icon:"pcb", date:"In progress",
+      title:"Leak sensor PCB for an underwater robot",
+      summary:"I'm designing the circuit board that tells Okanagan Marine Robotics' sub when water gets inside.",
+      skills:["PCB design","Altium","C++","Embedded systems"], image:"leak-sensor-card.jpg", links:[],
+      gallery:[{src:"leak-sensor-pcb.jpg", alt:"3D render of a green circuit board labelled Leak Sensor, with connectors J1 and P1, chip U1 and resistors R1 to R8", caption:"3D render of my leak sensor board layout, November 2026."}],
+      situation:"Okanagan Marine Robotics builds an autonomous underwater vehicle. If water gets into the hull it can destroy the electronics, so the sub needs a sensor that catches a leak early.",
+      did:"I joined the electrical subteam with no PCB experience and took on the leak sensor board. I'm learning Altium through Altium's Intro to Embedded Systems course and C++ for the firmware, and testing ideas on an Arduino UNO R4 with a multimeter. I also contact sponsors for the team.",
+      result:"The board is laid out, with a 3D model of the finished part.", reflection:"I joined OKMR with zero PCB experience, so almost every step has been me learning something for the first time. It's the same thing that happened with piano: I picked something a bit too hard to finish quickly, and that's exactly what keeps me going. Next time I'd get the senior electrical members to look over my schematic earlier instead of trying to figure everything out alone." },
+
+    { id:"apsc-169", slot:"APSC 169", icon:"play", date:"Fall 2026",
+      title:"UV light filter for rainwater",
+      summary:"A gutter-mounted UV filter that cleans rainwater. I planned the schedule and produced our final video.",
+      skills:["Project management","Critical path","Video production"], image:"uv-test.jpg", fit:"contain", bg:"#8e232a", links:[],
+      gallery:[{src:"uv-test.jpg", alt:"Two petri dishes side by side. The untreated sample is covered in many small growths; the treated sample has only a few.", caption:"Our test samples: untreated water (left) next to treated water (right)."},
+               {yt:"https://www.youtube.com/watch?v=-WkD2SY2XCQ", thumb:"apsc-video-thumb.jpg", caption:"Our final pitch video, which I produced. Opens on YouTube."}],
+      situation:"Our team of five took the A1 Water Resilience challenge. We designed a UV-C filter that attaches to a roof gutter so people who can't rely on Canada's current water infrastructure can collect and clean rainwater.",
+      did:"I built the team's Gantt chart and worked out the critical path for our implementation plan. I produced our final pitch video as an interview-style piece, with title cards that introduce each teammate and their role and on-screen questions from the interviewer.",
+      result:"In our test, the treated sample grew far less than the untreated one.", reflection:"Making the Gantt chart showed me which tasks couldn't slip, which mattered a lot on a team that split up the reports and put them together at the end. Producing the video was my favourite part; it's a different kind of engineering problem when the goal is getting someone to care about clean water in under five minutes. Next time I'd share the schedule in week one so everyone could plan around it." },
+
+    { id:"lift-and-coast", slot:"BC Hacks", icon:"car", date:"2026",
+      title:"Lift-and-Coast",
+      summary:"Battery strategy software and a driver's-view simulator for an electric race car. I built it on my own.",
+      skills:["Software","Energy modelling","Simulation"], image:"", video:"lift-and-coast-demo.mp4", poster:"lift-and-coast-poster.jpg",
+      gallery:[{video:"lift-and-coast-demo.mp4", poster:"lift-and-coast-poster.jpg", caption:"The Lift-and-Coast simulator: a driver's view of the track with speed, battery charge, a track map and a brake or power cue on the steering wheel."}],
+      links:[{label:"View the code on GitHub",url:"https://github.com/Masi08h/BCHacksMotorSport26"}],
+      situation:"BC Hacks 2026 had a motorsport challenge: an electric race car has a fixed battery, and running out before the finish loses the race.",
+      did:"I built the whole project myself: the battery strategy that decides where to lift off and coast, and a simulator that shows the track from the driver's seat with speed, battery charge, a track map and a brake or power cue on the steering wheel.", result:"", reflection:"Doing everything myself meant deciding what mattered most and cutting the rest to fit the hackathon clock. It's the same lesson CS50P taught me: build it in small pieces and test each one before moving on. It also changed how I think about energy: every corner is a trade between speed and battery." },
+
+    { id:"green-shack", slot:"Work", icon:"shack", date:"Summer 2026",
+      title:"Program Leader, Green Shack",
+      summary:"I planned and ran a free summer day camp in an Edmonton park. Earned a return offer.",
+      skills:["Planning","Safety","Communication","First Aid/CPR"], image:"green-shack-2.jpg", pos:"50% 45%", links:[],
+      gallery:[{src:"green-shack-2.jpg", alt:"Two colourful paper-cup jellyfish crafts with pipe-cleaner tentacles hanging in a park beside a spray park", caption:"Paper-cup jellyfish crafts at a Green Shack park site."}],
+      situation:"Green Shack runs free summer day camps in City of Edmonton parks. Each site has kids of different ages, and outdoor conditions change without warning.",
+      did:"I planned the daily activity schedules and ran the programs. I supervised and kept track of every child, talked with parents, removed hazardous objects I found on site and reported problems to the City. I held current First Aid/CPR.",
+      result:"I was offered the job again for next summer.", reflection:"A schedule only works if it survives the day. Kids, weather and parents all change the plan, so I learned to check the site first, talk to parents early and always have a backup activity ready." },
+
+    { id:"captain-coach", slot:"Leadership", icon:"flag", date:"2024 to 2026",
+      title:"Rugby captain, D1 basketball and coaching",
+      summary:"Two seasons as rugby captain, center on TNBA's D1 basketball team, and a year and a half coaching junior high basketball.",
+      skills:["Leadership","Mentoring","Teamwork"], image:"rugby.jpg", pos:"50% 12%", links:[],
+      gallery:[{src:"rugby.jpg", alt:"Nathan in a number 11 Ross Sheppard jersey jumping to catch a rugby ball", caption:"Catching a high ball for Ross Sheppard."},
+               {src:"basketball-team.jpg", alt:"TNBA basketball team photo in black jerseys on an indoor court", caption:"My TNBA D1 team."}],
+      situation:"Our rugby team mixed new and experienced players who had to play as one unit, and a junior high basketball program needed coaches.",
+      did:"As captain at Ross Sheppard in 2024 and 2025, I led team communication and mentored younger players. I played center on TNBA's D1 basketball team in grades 10 and 11, and from Sept 2024 to Mar 2026 I coached basketball with TNBA at Westmount Junior High.",
+      result:"Two seasons as rugby captain, two years at center on TNBA's D1 team, and a year and a half coaching.", reflection:"Being captain taught me that people follow whoever shows up every time, and coaching taught me patience; explaining a play to a twelve-year-old forces you to actually understand it yourself. Both carry straight over to working on a design team." },
+
+    { id:"community", slot:"Community · Edmonton", icon:"mural", date:"",
+      title:"Clean-ups, murals and community events",
+      summary:"Years of volunteering with Scouts Canada, the Downtown Edmonton Community League and local art projects.",
+      skills:["Volunteering","Reliability"], image:"spur-line-alley.jpg", pos:"50% 60%", links:[],
+      gallery:[{src:"spur-line-alley.jpg", alt:"A brick-walled alley with the ground painted green and covered in large red and white mushroom shapes", caption:"Spur Line Alley in Old Strathcona, which I helped paint."}],
+      situation:"Volunteer groups in Edmonton keep festival sites, downtown streets and back alleys usable for everyone.",
+      did:"I helped clean up the All Is Bright festival on 124 Street with Scouts Canada for two years and organized downtown clean-ups with the Downtown Edmonton Community League for three. I also helped paint a neighbourhood mural and the Spur Line Alley in Old Strathcona, and prepared food for Auricle's Wellbeing in Transit Jam.",
+      result:"Two years of festival clean-ups with Scouts Canada and three years of downtown clean-ups.", reflection:"None of this work is glamorous, but coming back year after year is what made it count. Painting Spur Line Alley showed me how fast a big job gets done when everyone takes a section." }
+  ],
+
+  // Newest first.
+  timeline: [
+    { date:"Fall 2026", title:"UBC Okanagan, BASc Engineering", text:"General first year, heading for Computer Engineering. Joined Okanagan Marine Robotics' electrical subteam." },
+    { date:"Summer 2026", title:"Program Leader, Green Shack", text:"Ran a City of Edmonton day camp and earned a return offer." },
+    { date:"Spring 2026", title:"IB Diploma, Honours with Distinction", text:"Ross Sheppard High School, with Math and Physics. Applied to engineering with a 97% average." },
+    { date:"2025 to 2026", title:"VEX Robotics team", text:"Joined my school's VEX Robotics team, which later folded for lack of funding. The friends I made there are still close." },
+    { date:"2024 to 2026", title:"Rugby captain, D1 basketball and coaching", text:"Two seasons as rugby captain, center for TNBA's D1 team in grades 10 and 11, and coached junior high basketball." },
+    { date:"2025", title:"Harvard CS50P certificate", text:"Nine Python problem sets and a final project. I finished the ten-week course in two weeks." }
+  ],
+
+  facts: [
+    { heading:"Tools",         items:["Python","GitHub","Arduino","Multimeter","Google Workspace"] },
+    { heading:"Learning now",  items:["C++","Altium Designer","Embedded systems"], outline:true },
+    { heading:"Certified",     items:["Harvard CS50P","First Aid/CPR (current)","Class 5 licence"],
+      image:{src:"cs50p-certificate.jpg", alt:"Harvard CS50P certificate of completion awarded to Nathan Holdsworth, 2025", caption:"Verify my CS50P certificate", url:"https://cs50.harvard.edu/certificates/a381a80f-a3ae-48ee-b8d2-811f4b08f8f3"} },
+    { heading:"Outside class", items:["Piano for 12 years: RCM \"Superior\" on Clair de Lune","Built my own PC","Swimming and sailing since 2016","Weight training","Hiking"] }
+  ]
+};
+
+/* What each empty field asks for (from the course's ePortfolio guidance). */
+const HINTS = {
+  title:"Project title",
+  summary:"One line: what it is and what came of it.",
+  situation:"What was happening, and what was at stake? One or two sentences.",
+  did:"Your own actions, written with \"I\", not \"we\". What did you personally design, build, decide or lead?",
+  result:"What happened? Use a number, an outcome or feedback if you have one. If it didn't work, say what you found out.",
+  reflection:"What did you learn, why does it matter to you as an engineer, and what would you do differently next time?",
+  image:"Add evidence: a photo, screenshot, sketch, diagram or short video still. Show the process, not only the finished thing.",
+  intro:"One or two sentences: who you are and what you like to build.",
+  tlDate:"Date", tlTitle:"Milestone", tlText:"One line on what happened."
+};
+</script>
+
+<script>
+const ICONS={
+  shack:'<svg viewBox="0 0 240 120"><path d="M10 102H230"/><path d="M40 102V57h60v45M34 59l36-27 36 27"/><path d="M62 102V76h16v26"/><rect x="46" y="64" width="12" height="10"/><rect x="82" y="64" width="13" height="9"/><path d="M88 41l6-4v10"/><path d="M150 102V72"/><circle cx="150" cy="56" r="17"/><path d="M137 66a12 12 0 0 1-4-18M163 66a12 12 0 0 0 4-18"/><path d="M174 86h42M179 86l-4 16M211 86l4 16M171 94h48"/><circle cx="122" cy="96" r="6"/><path d="M116 96h12M122 90v12"/><circle cx="205" cy="26" r="9"/><path d="M205 11v4M205 37v4M190 26h4M216 26h4M194 15l3 3M213 34l3 3M194 37l3-3M213 18l3-3"/><path d="M112 14l9 11-9 13-9-13z"/><path d="M112 38c-4 10 6 14 0 24"/><path d="M20 30c4-6 12-6 15 0 6-2 10 4 6 8H20c-4-2-4-7 0-8z"/></svg>',
+  mural:'<svg viewBox="0 0 240 120"><path d="M8 102H232"/><path d="M8 10q56 22 112 0 56 22 112 0"/><circle cx="36" cy="16" r="2.4"/><circle cx="64" cy="20" r="2.4"/><circle cx="92" cy="16" r="2.4"/><circle cx="148" cy="16" r="2.4"/><circle cx="176" cy="20" r="2.4"/><circle cx="204" cy="16" r="2.4"/><rect x="20" y="30" width="148" height="72"/><path d="M20 42h148M20 54h22M146 54h22M20 66h14M156 66h12M20 78h18M150 78h18M20 90h148"/><path d="M38 90l26-34 18 20 24-30 34 44"/><circle cx="128" cy="52" r="9"/><path d="M52 90c8-8 18-8 26 0"/><rect x="184" y="44" width="34" height="11" rx="3"/><path d="M201 55v9h-9v18"/><rect x="188" y="82" width="8" height="12" rx="1"/><path d="M186 102l3-16h22l3 16z"/><path d="M189 92h22"/></svg>',
+  play:'<svg viewBox="0 0 120 80"><path d="M14 18h48l8 6"/><path d="M40 18v8"/><path d="M30 36s9 10 9 16a9 9 0 0 1-18 0c0-6 9-16 9-16z"/><circle cx="84" cy="44" r="22"/><path d="M78 33l17 11-17 11z"/></svg>',
+  pcb:'<svg viewBox="0 0 120 80"><rect x="22" y="12" width="76" height="56" rx="3"/><rect x="48" y="28" width="24" height="24" rx="1"/><path d="M52 28v-6M60 28v-6M68 28v-6M52 52v6M60 52v6M68 52v6M48 34h-8M48 46h-8M72 34h8M72 46h8"/><circle cx="32" cy="22" r="3"/><circle cx="88" cy="58" r="3"/><path d="M32 25v18h8M88 55V40h-8"/></svg>',
+  water:'<svg viewBox="0 0 120 80"><path d="M14 22h60l10 8"/><path d="M60 22v10"/><path d="M48 40s12 13 12 21a12 12 0 0 1-24 0c0-8 12-21 12-21z"/><path d="M80 44h26M80 52h20M80 60h24"/><path d="M76 40l6-6M90 36l2-8M102 40l6-6"/></svg>',
+  car:'<svg viewBox="0 0 220 100"><path d="M20 70h180M30 70c0-10 8-18 18-18h40l18-14h46c12 0 22 10 26 22l2 10"/><circle cx="62" cy="72" r="12"/><circle cx="160" cy="72" r="12"/><rect x="96" y="20" width="34" height="14" rx="2"/><path d="M130 25h4v4h-4M116 22l-4 6h6l-4 6"/><path d="M14 40h34M6 52h30"/></svg>',
+  sun:'<svg viewBox="0 0 120 80"><circle cx="92" cy="20" r="9"/><path d="M92 5v4M92 31v4M77 20h4M103 20h4M82 10l3 3M99 27l3 3M82 30l3-3M99 13l3-3"/><path d="M14 66l26-36 26 36z M40 30v36 M8 66h70"/></svg>',
+  gear:'<svg viewBox="0 0 120 80"><circle cx="60" cy="40" r="12"/><path d="M60 14v8M60 58v8M34 40h8M78 40h8M41.6 21.6l5.7 5.7M72.7 52.7l5.7 5.7M41.6 58.4l5.7-5.7M72.7 27.3l5.7-5.7"/><circle cx="60" cy="40" r="22"/></svg>',
+  blueprint:'<svg viewBox="0 0 120 80"><rect x="16" y="12" width="88" height="56" rx="2"/><path d="M16 26h88M30 12v56M44 40h40v18H44zM64 40v18M84 32v-6"/></svg>',
+  briefcase:'<svg viewBox="0 0 120 80"><rect x="24" y="24" width="72" height="44" rx="3"/><path d="M46 24v-8h28v8M24 42h72M56 42v6h8v-6"/></svg>',
+  flag:'<svg viewBox="0 0 120 80"><path d="M38 70V12M38 14h40l-8 12 8 12H38"/><path d="M20 70h80"/></svg>',
+  award:'<svg viewBox="0 0 120 80"><circle cx="60" cy="32" r="18"/><path d="M50 47l-6 25 16-8 16 8-6-25"/><path d="M52 32l6 6 10-12"/></svg>',
+  heart:'<svg viewBox="0 0 120 80"><path d="M60 66S30 48 30 28a14 14 0 0 1 30-6 14 14 0 0 1 30 6c0 20-30 38-30 38z"/></svg>'
+};
+const P=PORTFOLIO, $=id=>document.getElementById(id);
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const filled=p=>!!(p.title&&p.summary);
+
+/* hero */
+$("h-name").textContent=P.name; $("h-name-small").textContent=P.name; $("h-mono").textContent=P.monogram; $("h-eyebrow").innerHTML=`<span class="eb-long">${esc(P.eyebrow)}</span><span class="eb-short" aria-hidden="true">${esc(P.eyebrowShort||P.eyebrow)}</span>`;
+$("h-intro").innerHTML = P.intro ? `<p class="er-lead">${esc(P.intro)}</p>` : `<p class="er-lead fill-light"><span class="tag">To fill</span> ${HINTS.intro}</p>`;
+
+const hp=$("h-photo");
+if(P.photo){hp.innerHTML=`<img src="${esc(P.photo)}" alt="Photo of ${esc(P.name)}">`;}
+else{hp.classList.add("empty");hp.innerHTML=`<div><b>${esc(P.monogram)}</b><span class="tag" style="margin-top:12px">To fill</span><div style="font-size:15px;margin-top:6px">Your photo</div></div>`;}
+
+/* project cards */
+const bento=$("bento");
+P.projects.forEach((p,i)=>{
+  const ok=filled(p), card=el("article","er-card"+(i===0?" span2":i===P.projects.length-1&&P.projects.length%3===0?" wide":"")+(ok?"":" empty"));
+  card.id=p.id;
+  const panel = p.video ? `<div class="panel media"><video src="${esc(p.video)}" poster="${esc(p.poster||"")}" muted loop playsinline aria-label="Demo video: ${esc(p.title)}"></video><span class="vbadge" aria-hidden="true">▶ Demo video</span></div>`
+    : p.image ? `<div class="panel media"><img src="${esc(p.image)}" alt="" style="object-position:${esc(p.pos||"50% 50%")};object-fit:${p.fit||"cover"};${p.bg?"background:"+esc(p.bg):""}"></div>`
+    : `<div class="panel" aria-hidden="true">${ICONS[p.icon]||ICONS.gear}</div>`;
+  const eyebrow = esc(p.slot)+(p.date?" · "+esc(p.date):"");
+  const chips = p.skills.length ? p.skills.map(s=>`<span class="er-chip">${esc(s)}</span>`).join("") : `<span class="er-chip ghost">Skill</span><span class="er-chip ghost">Skill</span><span class="er-chip ghost">Skill</span>`;
+  card.innerHTML = panel+`<div class="card-body">
+    <span class="er-eyebrow er-eyebrow--red">${eyebrow}</span>
+    <h3>${ok?esc(p.title):`<span class="tag">To fill</span> ${HINTS.title}`}</h3>
+    <p>${ok?esc(p.summary):HINTS.summary}</p>
+    <div class="chips">${chips}</div>
+    <span class="more">${ok?"Read the story →":"See what to write →"}</span></div>
+    <button class="cover" type="button" data-story="${esc(p.id)}" aria-label="${ok?"Read the story: "+esc(p.title):"Open empty slot: "+esc(p.slot)}"></button>`;
+  bento.appendChild(card);
+});
+
+document.querySelectorAll(".panel video").forEach(v=>{const c=v.closest(".er-card");
+  const go=()=>{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)v.play().catch(()=>{});}, stop=()=>{v.pause();};
+  c.addEventListener("mouseenter",go);c.addEventListener("mouseleave",stop);c.addEventListener("focusin",go);c.addEventListener("focusout",stop);});
+
+/* timeline */
+P.timeline.forEach(t=>{
+  const ok=t.title, d=el("div",ok?"":"tl-empty");
+  d.innerHTML=`<div class="tl-date">${esc(t.date||HINTS.tlDate)}</div><div class="tl-title">${ok?esc(t.title):`<span class="tag">To fill</span> ${HINTS.tlTitle}`}</div><p class="tl-text">${esc(t.text||HINTS.tlText)}</p>`;
+  $("timeline").appendChild(d);
+});
+
+/* facts */
+P.facts.forEach(f=>{
+  const chips=f.items.length?f.items.map(s=>`<span class="er-chip${f.outline?" er-chip--outline":""}">${esc(s)}</span>`).join(""):`<span class="er-chip ghost">Add item</span><span class="er-chip ghost">Add item</span>`;
+  const img=f.image?`<a class="cert" href="${esc(f.image.url)}"><img src="${esc(f.image.src)}" alt="${esc(f.image.alt)}"><span>${esc(f.image.caption)} →</span></a>`:"";
+  $("facts").appendChild(el("div",null,`<h3>${esc(f.heading)}</h3><div class="chips">${chips}</div>${img}`));
+});
+
+/* resume: last updated + PDF link */
+(function(){
+  const months=["Jan","Feb","Mar","Apr","May","June","July","Aug","Sept","Oct","Nov","Dec"];
+  const [y,m,d]=P.resume.updated.split("-").map(Number);
+  $("r-date").textContent=d?`${months[m-1]} ${d}, ${y}`:`${months[m-1]} ${y}`;
+  const now=new Date(), diff=(now.getFullYear()-y)*12+(now.getMonth()+1-m)-(d&&now.getDate()<d?1:0);
+  $("r-age").textContent=diff<=0?"(this month)":`(${diff} month${diff===1?"":"s"} ago)`;
+  const a=$("r-pdf");
+  if(P.resume.pdfUrl){a.href=P.resume.pdfUrl;a.target="_blank";a.rel="noopener";$("r-note").textContent="Opens the PDF in a new tab.";}
+  else{a.removeAttribute("href");a.setAttribute("role","link");a.setAttribute("aria-disabled","true");a.style.opacity=".5";a.style.cursor="not-allowed";$("r-note").textContent="PDF link coming soon.";}
+})();
+
+/* story dialog */
+const dlg=$("dlg"); let opener=null;
+let FIN=false;
+function row(label,val,hint){if(!val&&FIN)return "";return `<dt>${label}</dt><dd${val?"":' class="hint"'}>${val?esc(val):hint}</dd>`;}
+function openStory(id,from){
+  const p=P.projects.find(x=>x.id===id); if(!p) return; FIN=filled(p);
+  $("dlg-kicker").textContent=p.slot+(p.date?" · "+p.date:"");
+  $("dlg-title").textContent=p.title||"Empty slot: "+p.slot;
+  $("dlg-body").innerHTML=`<dl class="star">${row("Situation",p.situation,HINTS.situation)}${row("What I did",p.did,HINTS.did)}${row("Result",p.result,HINTS.result)}${row("Reflection",p.reflection,HINTS.reflection)}</dl>`+
+    ((p.gallery&&p.gallery.length)?p.gallery.map(g=>`<figure class="fig">${g.svg?`<div class="ill" aria-hidden="true">${ICONS[g.svg]}</div>`:g.yt?`<a class="yt${g.thumb?" has-thumb":""}" href="${esc(g.yt)}" aria-label="Watch our final pitch video on YouTube">${g.thumb?`<img src="${esc(g.thumb)}" alt="">`:""}<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M19 15l14 9-14 9z"/></svg>${g.thumb?"":"<span>Watch the video on YouTube</span>"}</a>`:g.video?`<video src="${esc(g.video)}" poster="${esc(g.poster||"")}" controls muted playsinline></video>`:`<img src="${esc(g.src)}" alt="${esc(g.alt||"")}">`}${g.caption?`<figcaption>${esc(g.caption)}</figcaption>`:""}</figure>`).join(""):(filled(p)?"":`<div class="ph">${HINTS.image}</div>`))+
+    (p.links.length?`<div class="dlg-links">${p.links.map(l=>`<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div>`:"");
+  opener=from||document.querySelector(`[data-story="${id}"]`);
+  if(!dlg.open) dlg.showModal();
+  try{ if(location.hash!=="#"+id) history.replaceState(null,"","#"+id); }catch(e){}
+}
+dlg.addEventListener("close",()=>{ if(P.projects.some(p=>"#"+p.id===location.hash)){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}} if(opener) opener.focus(); });
+dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
+$("dlg-close").addEventListener("click",()=>dlg.close());
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-story]"); if(b) openStory(b.dataset.story,b); });
+function fromHash(){ const id=location.hash.slice(1); if(P.projects.some(p=>p.id===id)) openStory(id); }
+window.addEventListener("hashchange",fromHash); fromHash();
+</script>
+
+<script>
+/*
+ * plexus.js: moving "webbing" for the engineering red style.
+ * Framework-free. Works as a plain <script> (window.createPlexus) or as a module
+ * (module.exports / import { createPlexus } via a bundler).
+ *
+ * const stop = createPlexus(canvas, zones, { density: 1, speed: 0.6 });
+ *   canvas  a <canvas> absolutely positioned to fill its section (inset:0, 100% x 100%),
+ *           aria-hidden="true", pointer-events:none. Its PARENT is the section whose
+ *           text, links, buttons and boxed elements are kept clear of the webbing.
+ *   zones   [{ fx, fy, rx, ry }]: ellipses where dots live. fx/fy = centre as a fraction
+ *           of the canvas width/height (0..1, can sit on an edge); rx/ry = radii in canvas
+ *           heights. Hero default: [{fx:0,fy:0.12,rx:0.3,ry:0.24},{fx:1,fy:0.9,rx:0.32,ry:0.22}]
+ *   opts    density: multiplier on the video's density (1 = match). speed: 0..2 (0.6 default).
+ *   returns a function that stops the animation and releases its observers.
+ *
+ * Behaviour (matched to the end card of UBC Engineering's "Build Your Future" video):
+ *  - small dots drift randomly; two dots closer than LINK px are joined by a line that
+ *    snaps away (no fade) when they part
+ *  - a dot that leaves its zone, or drifts into text, disappears and a new one enters
+ *    from the zone edge (no bouncing)
+ *  - density is per area, so any zone size has the same spacing
+ *  - no dot inside, and no line across, text/links/buttons/boxes (+PAD px)
+ *  - pauses off screen; one still frame under prefers-reduced-motion
+ */
+(function (root) {
+  function createPlexus(cv, zones, opts) {
+    opts = opts || {};
+    const LINK = 54, LINK2 = LINK * LINK, PAD = 16, DOT_R = 1.1;
+    const VIDEO_DENSITY = 1.74;           // dots per LINK² of area in the video (≈5 neighbours each)
+    const SPEED = [11, 31];               // px/s range at speed 0.6
+    const ctx = cv.getContext('2d');
+    const host = cv.parentElement;
+    const density = VIDEO_DENSITY * (opts.density ?? 1);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, raf = 0, last = 0, onScreen = true;
+
+    // ---- areas to keep clear -------------------------------------------------
+    // Which nodes to measure is worked out only when the section's content changes;
+    // their boxes are re-measured only after a resize, font load or animation end.
+    let textNodes = [], boxEls = [], rects = [], recollect = true, remeasure = true;
+    const isBoxed = (el) => {
+      const tag = el.tagName;
+      if (tag === 'A' || tag === 'BUTTON' || tag === 'IMG' || tag === 'svg' || tag === 'INPUT') return true;
+      const cs = getComputedStyle(el), bg = cs.backgroundColor;
+      return parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0 ||
+        (bg !== 'transparent' && !/,\s*0\)$/.test(bg));
+    };
+    const collect = () => {
+      textNodes = []; boxEls = [];
+      const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) if (walker.currentNode.textContent.trim()) textNodes.push(walker.currentNode);
+      host.querySelectorAll('*').forEach((el) => { if (el !== cv && !cv.contains(el) && isBoxed(el)) boxEls.push(el); });
+      recollect = false; remeasure = true;
+    };
+    const range = document.createRange();
+    const measure = () => {
+      const base = cv.getBoundingClientRect(), out = [];
+      const add = (r) => {
+        if (r.width && r.height) out.push({ x0: r.left - base.left - PAD, y0: r.top - base.top - PAD, x1: r.right - base.left + PAD, y1: r.bottom - base.top + PAD });
+      };
+      textNodes.forEach((n) => { if (n.isConnected) { range.selectNodeContents(n); for (const r of range.getClientRects()) add(r); } });
+      boxEls.forEach((el) => el.isConnected && add(el.getBoundingClientRect()));
+      rects = out; remeasure = false;
+    };
+    const inClear = (x, y) => {
+      for (const r of rects) if (x > r.x0 && x < r.x1 && y > r.y0 && y < r.y1) return true;
+      return false;
+    };
+    // does segment a-b cross any clear area? (bounding-box reject, then Liang–Barsky)
+    const crossesClear = (ax, ay, bx, by) => {
+      const minX = Math.min(ax, bx), maxX = Math.max(ax, bx), minY = Math.min(ay, by), maxY = Math.max(ay, by);
+      const dx = bx - ax, dy = by - ay;
+      for (const r of rects) {
+        if (maxX < r.x0 || minX > r.x1 || maxY < r.y0 || minY > r.y1) continue;
+        let t0 = 0, t1 = 1, hit = true;
+        const p = [-dx, dx, -dy, dy], q = [ax - r.x0, r.x1 - ax, ay - r.y0, r.y1 - ay];
+        for (let k = 0; k < 4 && hit; k++) {
+          if (p[k] === 0) { if (q[k] < 0) hit = false; continue; }
+          const t = q[k] / p[k];
+          if (p[k] < 0) { if (t > t1) hit = false; else if (t > t0) t0 = t; }
+          else { if (t < t0) hit = false; else if (t < t1) t1 = t; }
+        }
+        if (hit) return true;
+      }
+      return false;
+    };
+
+    // ---- canvas size ---------------------------------------------------------
+    const fit = () => {
+      const dpr = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      remeasure = true;
+      if (reduce && W) draw(0);  // no animation loop to pick the new size up
+    };
+
+    // ---- dots ------------------------------------------------------------------
+    const geo = (z) => ({ cx: z.fx * W, cy: z.fy * H, rx: z.rx * H, ry: z.ry * H });
+    const target = (g) => Math.round(density * Math.PI * g.rx * g.ry / LINK2);
+    // a new dot outside the clear areas: on the zone's edge heading inward if possible,
+    // else anywhere in the zone; null when there is no room (tried again next frame)
+    const spawn = (g, onEdge) => {
+      for (let tries = 0; tries < 24; tries++) {
+        const edge = onEdge && tries < 12;
+        const a = Math.random() * 2 * Math.PI, r = edge ? 0.98 : Math.sqrt(Math.random());
+        const x = Math.cos(a) * r * g.rx, y = Math.sin(a) * r * g.ry;
+        if (inClear(g.cx + x, g.cy + y)) continue;
+        return {
+          x, y,
+          h: edge ? a + Math.PI + (Math.random() - 0.5) * 2 : Math.random() * 2 * Math.PI,
+          sp: SPEED[0] + Math.random() * (SPEED[1] - SPEED[0]),
+          turn: (Math.random() - 0.5) * 0.6
+        };
+      }
+      return null;
+    };
+
+    // ---- one frame -------------------------------------------------------------
+    let sets = null;
+    const grid = new Map();
+    const draw = (dt) => {
+      if (recollect) collect();
+      if (remeasure) measure();
+      if (!sets) sets = zones.map((z) => { const g = geo(z); return Array.from({ length: target(g) }, () => spawn(g, false)); });
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      zones.forEach((z, zi) => {
+        const g = geo(z), dots = sets[zi], want = target(g);
+        if (dots.length > want) dots.length = want;               // zone shrank
+        while (dots.length < want) dots.push(spawn(g, true));     // zone grew
+        // move, and work out canvas positions
+        const xs = new Float32Array(dots.length), ys = new Float32Array(dots.length);
+        for (let i = 0; i < dots.length; i++) {
+          let d = dots[i];
+          if (d && dt) {
+            d.turn = Math.max(-0.6, Math.min(0.6, d.turn + (Math.random() - 0.5) * 0.8 * dt));
+            d.h += d.turn * dt;
+            d.x += Math.cos(d.h) * d.sp * dt;
+            d.y += Math.sin(d.h) * d.sp * dt;
+            if ((d.x / g.rx) ** 2 + (d.y / g.ry) ** 2 > 1 || inClear(g.cx + d.x, g.cy + d.y)) d = null;
+          }
+          if (!d) d = dots[i] = spawn(g, true);
+          xs[i] = d ? g.cx + d.x : NaN; ys[i] = d ? g.cy + d.y : NaN;
+        }
+        // links: bucket dots into LINK-sized cells so each only checks its neighbours
+        grid.clear();
+        for (let i = 0; i < dots.length; i++) {
+          if (xs[i] !== xs[i]) continue;   // NaN: no dot this frame
+          const key = (Math.floor(xs[i] / LINK) + 512) * 4096 + (Math.floor(ys[i] / LINK) + 512);
+          (grid.get(key) || grid.set(key, []).get(key)).push(i);
+        }
+        ctx.beginPath();
+        for (let i = 0; i < dots.length; i++) {
+          if (xs[i] !== xs[i]) continue;
+          const cx = Math.floor(xs[i] / LINK) + 512, cy = Math.floor(ys[i] / LINK) + 512;
+          for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) {
+            const cell = grid.get((cx + ox) * 4096 + (cy + oy));
+            if (!cell) continue;
+            for (const j of cell) {
+              if (j <= i) continue;
+              const dx = xs[i] - xs[j], dy = ys[i] - ys[j];
+              if (dx * dx + dy * dy >= LINK2 || crossesClear(xs[i], ys[i], xs[j], ys[j])) continue;
+              ctx.moveTo(xs[i], ys[i]); ctx.lineTo(xs[j], ys[j]);
+            }
+          }
+        }
+        ctx.stroke();
+        ctx.beginPath();
+        for (let i = 0; i < dots.length; i++) {
+          if (xs[i] !== xs[i]) continue;
+          ctx.moveTo(xs[i] + DOT_R, ys[i]); ctx.arc(xs[i], ys[i], DOT_R, 0, 2 * Math.PI);
+        }
+        ctx.fill();
+      });
+    };
+    const loop = (now) => {
+      raf = 0;
+      if (!onScreen) return;               // resumes when the canvas scrolls back into view
+      const dt = last ? Math.min(0.05, (now - last) / 1000) * (opts.speed ?? 0.6) * 1.6 : 0;
+      last = now;
+      draw(dt);
+      raf = requestAnimationFrame(loop);
+    };
+
+    // ---- start and watch -------------------------------------------------------
+    const ro = new ResizeObserver(fit); ro.observe(cv);
+    const mo = new MutationObserver(() => { recollect = true; }); // edited text, swapped elements
+    mo.observe(host, { childList: true, subtree: true, characterData: true });
+    const settle = () => { remeasure = true; };                     // fade-ins and transitions finish
+    host.addEventListener('animationend', settle);
+    host.addEventListener('transitionend', settle);
+    if (document.fonts) document.fonts.ready.then(settle);
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      if (onScreen && !raf && !reduce) { last = 0; raf = requestAnimationFrame(loop); }
+    });
+    io.observe(cv);
+    fit();
+    if (reduce) draw(0); else raf = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(raf); raf = 0; onScreen = false;
+      ro.disconnect(); mo.disconnect(); io.disconnect();
+      host.removeEventListener('animationend', settle);
+      host.removeEventListener('transitionend', settle);
+    };
+  }
+  if (typeof module === 'object' && module.exports) module.exports = { createPlexus };
+  else root.createPlexus = createPlexus;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+createPlexus(document.querySelector('.er-hero .er-plexus'), [{fx:0,fy:0.12,rx:0.3,ry:0.24},{fx:1,fy:0.9,rx:0.32,ry:0.22}], {density:1,speed:0.6});
+createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:0.35,ry:0.4},{fx:1,fy:0.45,rx:0.35,ry:0.4}], {density:1,speed:0.6});
+</script>
+</body>
+</html>
