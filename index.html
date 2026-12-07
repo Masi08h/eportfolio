@@ -730,7 +730,11 @@ createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:
   const items=[...document.querySelectorAll(".er-card,#timeline>div,#facts>div,.resume-row,.er-contact-body>*")];
   const COOLDOWN=10000, shown=new WeakMap();
   const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;
-    if(e.isIntersecting){if(!el.classList.contains("in")){el.classList.add("in");shown.set(el,Date.now());}}
+    if(e.isIntersecting){
+      const group=el.parentElement&&el.parentElement.id==="timeline"?[...el.parentElement.children]:[el];
+      group.forEach((g,k)=>{if(g.classList.contains("in"))return;
+        if(group.length>1)g.style.transitionDelay=(k*120)+"ms";
+        g.classList.add("in");shown.set(g,Date.now());});}
     else if(el.classList.contains("in")){const wait=COOLDOWN-(Date.now()-(shown.get(el)||0));
       clearTimeout(el._rt);el._rt=setTimeout(()=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){el.style.setProperty("--dir",r.bottom<0?"-1":"1");el.classList.remove("in");}},Math.max(0,wait));}
   }),{rootMargin:"0px 0px -8% 0px"});
