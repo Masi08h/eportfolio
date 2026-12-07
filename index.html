@@ -189,7 +189,7 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 </section>
 
 <style>
-.resume-row{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.resume-row{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
 .resume-meta{color:var(--er-body)}
 .resume-meta strong{color:var(--er-ink)}
 </style>
@@ -506,6 +506,7 @@ window.addEventListener("hashchange",fromHash); fromHash();
     // Which nodes to measure is worked out only when the section's content changes;
     // their boxes are re-measured only after a resize, font load or animation end.
     let textNodes = [], boxEls = [], rects = [], recollect = true, remeasure = true;
+    if (opts.remeasureOnScroll) addEventListener('scroll', () => { remeasure = true; }, { passive: true });
     const isBoxed = (el) => {
       const tag = el.tagName;
       if (tag === 'A' || tag === 'BUTTON' || tag === 'IMG' || tag === 'svg' || tag === 'INPUT') return true;
@@ -681,12 +682,13 @@ window.addEventListener("hashchange",fromHash); fromHash();
 
 </script>
 <script>
-createPlexus(document.querySelector('.er-hero .er-plexus'), [{fx:0,fy:0.42,rx:0.72,ry:0.26},{fx:1,fy:0.9,rx:0.74,ry:0.32}], {density:1,speed:0.6});
+createPlexus(document.querySelector('.er-hero .er-plexus'), [{fx:0,fy:0.42,rx:0.72,ry:0.26},{fx:1,fy:0.9,rx:0.74,ry:0.32}], {density:1,speed:0.6,remeasureOnScroll:true});
 createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:0.35,ry:0.4},{fx:1,fy:0.45,rx:0.35,ry:0.4}], {density:1,speed:0.6});
 </script>
 <style>
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
+@media (max-width:600px){.reveal{transform:translateY(14px);transition-duration:.3s}}
 .er-tint#work{position:relative;z-index:1}
 .hero-grid{will-change:transform}
 @media print{.reveal{opacity:1!important;transform:none!important}}
