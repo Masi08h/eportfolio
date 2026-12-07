@@ -223,7 +223,13 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 </section>
 
 <style>
-.resume-row{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.resume-row{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:64px;row-gap:22px;align-items:start}
+.resume-row>div:not(.resume-thumb){grid-column:1}
+.resume-thumb{grid-column:2;grid-row:1 / span 2;justify-self:end;display:block;width:300px;max-width:100%;border:1px solid var(--er-line);border-radius:4px;background:#fff;box-shadow:0 10px 28px rgba(35,31,32,.12);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.resume-thumb img{display:block;width:100%;height:auto}
+@media (hover:hover){.resume-thumb:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(35,31,32,.18)}}
+.resume-thumb:focus-visible{outline:3px solid var(--er-red);outline-offset:3px}
+@media (max-width:700px){.resume-row{grid-template-columns:1fr}.resume-thumb{grid-column:1;grid-row:auto;justify-self:start;width:260px}}
 .resume-meta{color:var(--er-body)}
 .resume-meta strong{color:var(--er-ink)}
 </style>
@@ -239,6 +245,7 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
         <a class="er-btn er-btn--red" id="r-pdf" href="#resume">Download PDF</a>
         <p id="r-note" class="resume-meta" style="font-size:15px"></p>
       </div>
+      <a class="resume-thumb" href="Nathan-Holdsworth-Resume.pdf" target="_blank" rel="noopener" aria-label="Open my resume PDF in a new tab"><img src="resume-preview.jpg" alt="Preview of the first page of my resume" width="640" height="725" loading="lazy"></a>
     </div>
   </div>
 </section>
