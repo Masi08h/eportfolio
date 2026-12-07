@@ -688,6 +688,7 @@ createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:
 <style>
 .reveal{--d:28px;opacity:0;transform:translateY(calc(var(--d) * var(--dir,1)));transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
+.reveal:focus-within{opacity:1!important;transform:none!important;transition:none!important}
 @media (max-width:600px){.reveal{--d:14px;transition-duration:.3s}}
 .er-tint#work{position:relative;z-index:1}
 .hero-grid{will-change:transform}
@@ -718,6 +719,20 @@ createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:
   items.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)return;
     el.classList.add("reveal");el.style.transitionDelay=((i%3)*90)+"ms";io.observe(el);});
 })();
+</script>
+
+<a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<style>
+.to-top{position:fixed;right:20px;bottom:20px;z-index:20;width:48px;height:48px;border-radius:50%;background:var(--er-red);color:#fff;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 6px 18px rgba(35,31,32,.22);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,background .15s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:var(--er-red-dark)}
+.to-top:focus-visible{outline:3px solid var(--er-red-dark);outline-offset:3px}
+.to-top svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>
+(function(){const b=document.querySelector(".to-top"),hero=document.querySelector(".er-hero");let t=false;
+const upd=()=>{t=false;const on=scrollY>hero.offsetHeight*0.9;b.classList.toggle("show",on);b.tabIndex=on?0:-1;};
+addEventListener("scroll",()=>{if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
 </script>
 
 </body>
