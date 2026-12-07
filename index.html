@@ -54,19 +54,26 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 .er-btn--red:hover{background:var(--er-red-dark)}
 /* one hover language for everything clickable: lift + fill change */
 .er-btn{transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease}
-.er-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(35,31,32,.18)}
 .er-btn:active{transform:none;box-shadow:none}
+.er-nav-links a:not(.er-btn){text-decoration:underline 2px transparent;text-underline-offset:6px;transition:text-decoration-color .15s ease}
+.er-lockup{transition:opacity .15s ease}
+.x{transition:background .15s ease,color .15s ease}
+.dlg-links a{transition:background .15s ease,transform .15s ease}
+@media (hover:hover){
+.er-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(35,31,32,.18)}
 .er-btn--on-red:hover{background:var(--er-chip);color:var(--er-red-dark)}
 .er-btn--outline-light:hover{background:rgba(255,255,255,.16)}
 .er-btn--outline-red:hover{background:var(--er-chip)}
-.er-nav-links a:not(.er-btn){text-decoration:underline 2px transparent;text-underline-offset:6px;transition:text-decoration-color .15s ease}
 .er-nav-links a:not(.er-btn):hover{text-decoration-color:currentColor}
-.er-lockup{transition:opacity .15s ease}.er-lockup:hover{opacity:.85}
+.er-lockup:hover{opacity:.85}
 .er-card:hover .more{text-decoration:underline 2px;text-underline-offset:4px}
 .cert:hover span{text-decoration:underline 2px;text-underline-offset:4px}
-.x{transition:background .15s ease,color .15s ease}.x:hover{background:var(--er-red);color:#fff}
-.dlg-links a{transition:background .15s ease,transform .15s ease}.dlg-links a:hover{background:var(--er-chip);transform:translateY(-2px)}
+.x:hover{background:var(--er-red);color:#fff}
+.dlg-links a:hover{background:var(--er-chip);transform:translateY(-2px)}
 .to-top.show:hover{transform:translateY(-2px)}
+}
+/* touch: brief press feedback instead of hover */
+@media (hover:none){.er-btn:active,.dlg-links a:active,.to-top:active{transform:scale(.97)}.er-card:active{transform:scale(.99)}}
 .er-hero,.er-contact{position:relative;overflow:hidden;background:var(--er-red) linear-gradient(170deg,#C3332C 0%,#A6192E 55%,#8E1A2C 100%);color:var(--er-white)}
 .er-hero{min-height:680px;display:flex;flex-direction:column}
 .er-plexus{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
