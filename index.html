@@ -703,7 +703,12 @@ createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:
   addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
   if(!("IntersectionObserver" in window)) return;
   const items=[...document.querySelectorAll(".er-card,#timeline>div,#facts>div,.resume-row,.er-contact-body>*")];
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -8% 0px"});
+  const COOLDOWN=10000, shown=new WeakMap();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;
+    if(e.isIntersecting){if(!el.classList.contains("in")){el.classList.add("in");shown.set(el,Date.now());}}
+    else if(el.classList.contains("in")){const wait=COOLDOWN-(Date.now()-(shown.get(el)||0));
+      clearTimeout(el._rt);el._rt=setTimeout(()=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)el.classList.remove("in");},Math.max(0,wait));}
+  }),{rootMargin:"0px 0px -8% 0px"});
   items.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)return;
     el.classList.add("reveal");el.style.transitionDelay=((i%3)*90)+"ms";io.observe(el);});
 })();
