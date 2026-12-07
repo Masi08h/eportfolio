@@ -295,12 +295,12 @@ const PORTFOLIO = {
 
     { id:"lift-and-coast", slot:"BC Hacks", icon:"car", date:"2026",
       title:"Lift-and-Coast",
-      summary:"Battery strategy software and a driver's-view simulator for an electric race car. I built it on my own.",
-      skills:["Software","Energy modelling","Simulation"], image:"", video:"lift-and-coast-demo.mp4", poster:"lift-and-coast-poster.jpg",
-      gallery:[{video:"lift-and-coast-demo.mp4", poster:"lift-and-coast-poster.jpg", caption:"The Lift-and-Coast simulator: a driver's view of the track with speed, battery charge, a track map and a brake or power cue on the steering wheel."}],
+      summary:"Software and an ESP32 steering wheel that tell an electric race car's driver when to coast, so the battery lasts a 22 km endurance race.",
+      skills:["Python","Optimization","Simulation","ESP32"], image:"", video:"lift-and-coast-demo.mp4", poster:"lift-and-coast-poster.jpg",
+      gallery:[{video:"lift-and-coast-demo.mp4", poster:"lift-and-coast-poster.jpg", caption:"My Pygame visualizer replaying a race from the driver's seat, with speed, battery charge, a track map and the coast or power cue on the wheel."}],
       links:[{label:"View the code on GitHub",url:"https://github.com/Masi08h/BCHacksMotorSport26"}],
-      situation:"BC Hacks 2026 had a motorsport challenge: an electric race car has a fixed battery, and running out before the finish loses the race.",
-      did:"I built the whole project myself: the battery strategy that decides where to lift off and coast, and a simulator that shows the track from the driver's seat with speed, battery charge, a track map and a brake or power cue on the steering wheel.", result:"", reflection:"Doing everything myself meant deciding what mattered most and cutting the rest to fit the hackathon clock. It's the same lesson CS50P taught me: build it in small pieces and test each one before moving on. It also changed how I think about energy: every corner is a trade between speed and battery." },
+      situation:"At BC Hacks 2026 I took on a problem from student electric racing: in a 22 km endurance race, a car driven flat out runs its battery dry before the finish. The fix is lift-and-coast, easing off the throttle before corners to save battery without losing much time.",
+      did:"I built all of it myself. An algorithm reads recorded race data every tenth of a second and decides whether to coast or keep pushing. A simulator replays each race with and without the advice and scores it on lap time, battery saved and how clear the instructions are. An optimizer (Optuna, CMA-ES) ran thousands of simulated races overnight, including worn batteries and noisy sensors, to tune every setting automatically. A Pygame visualizer replays races from the driver's seat, and an ESP32 steering wheel with LEDs and a buzzer gives the same cues in real life.", result:"Cars that would have run out of battery now finish with charge to spare, only a few seconds slower over the whole race.", reflection:"Doing everything myself meant deciding what mattered most and cutting the rest to fit the hackathon clock. It's the same lesson CS50P taught me: build it in small pieces and test each one before moving on. It also changed how I think about energy: every corner is a trade between speed and battery." },
 
     { id:"green-shack", slot:"Work", icon:"shack", date:"Summer 2026",
       title:"Program Leader, Green Shack",
