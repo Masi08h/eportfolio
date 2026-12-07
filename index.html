@@ -195,6 +195,10 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 .tl-text{color:var(--er-body);font-size:17px}
 .tl-empty .tl-title,.tl-empty .tl-text{color:var(--er-muted)}
 @media (min-width:861px){.er-timeline{padding-left:30px}.tl-date{font-size:16px}.tl-title{font-size:25px;margin:2px 0 6px}.tl-text{font-size:19px;line-height:1.55}}
+.why{max-width:780px;margin:24px 0 48px;padding-left:29px;border-left:3px solid var(--er-red)}
+.why h3{font-size:24px;font-weight:700;margin-bottom:10px}
+.why p{font-size:19px;line-height:1.6;color:var(--er-body)}
+@media (max-width:600px){.why{padding-left:20px;margin-bottom:36px}.why p{font-size:17px}}
 .facts{display:grid;gap:26px}
 .facts h3{font-size:24px;font-weight:700;margin-bottom:10px}
 .facts .chips{margin-top:0;padding-top:0}
@@ -204,6 +208,10 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
   <div class="er-section">
     <span class="er-eyebrow er-eyebrow--red">About</span>
     <h2 class="er-h2">How I got here</h2>
+    <div class="why">
+      <h3>Why I chose engineering</h3>
+      <p>When I was a kid, I told anyone who asked that I wanted to be an inventor, and I was always making something: recipes, small programs, even the desk I work at now. My first PC was a potato, so at 14 I built my own, and that's when I found out how much I love hardware. Since then I've helped a few friends build their PCs and put together some keyboards. Still, I didn't take STEM seriously until grade 12. When I started thinking about what came next, I talked to my two cousins, one in software engineering and one in electrical. They helped me figure out which path fit, and I realized "inventor" had just been a kid's word for engineer. Now I'm at UBC, leaning toward Computer Engineering, because hardware is still the part I like most.</p>
+    </div>
     <div class="about">
       <div class="er-timeline" id="timeline"></div>
       <div class="facts" id="facts"></div>
@@ -729,7 +737,7 @@ createPlexus(document.querySelector('.er-contact .er-plexus'), innerWidth<600?[{
     if(y<=h){body.style.transform=t?`translate3d(0,${(t*0.4).toFixed(1)}px,0)`:"";body.style.opacity=String(Math.max(0,1-t/(h*0.6)).toFixed(3));}}
   addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
   if(!("IntersectionObserver" in window)) return;
-  const items=[...document.querySelectorAll(".er-card,#timeline>div,#facts>div,.resume-row,.er-contact-body>*")];
+  const items=[...document.querySelectorAll(".er-card,#timeline>div,#facts>div,.resume-row,.why,.er-contact-body>*")];
   const COOLDOWN=10000, shown=new WeakMap();
   let scrollDir=1,lastY=scrollY;addEventListener("scroll",()=>{const y=scrollY;if(y!==lastY)scrollDir=y>lastY?1:-1;lastY=y;},{passive:true});
   const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;
