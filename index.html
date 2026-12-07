@@ -189,7 +189,7 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 <style>
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;margin-top:20px}
 @media (max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:40px}}
-.er-timeline{border-left:3px solid var(--er-red);padding-left:26px;display:grid;gap:24px}
+.er-timeline{border-left:3px solid var(--er-red);padding-left:26px;display:grid;gap:28px;align-content:start;align-self:start}
 .tl-date{font-size:15px;color:var(--er-muted);font-weight:600}
 .tl-title{font-size:20px;font-weight:700;line-height:1.25}
 .tl-text{color:var(--er-body);font-size:17px}
@@ -211,22 +211,37 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 </section>
 
 <style>
-.resume-row{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.resume-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
+@media (max-width:860px){.resume-row{grid-template-columns:minmax(0,1fr);gap:32px}}
+.glance{display:grid;gap:0;background:var(--er-white);border:1px solid var(--er-line);border-radius:var(--er-radius)}
+.glance div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 22px;border-top:1px solid var(--er-line)}
+.glance div:first-child{border-top:0}
+.glance dt{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--er-red);padding-top:3px}
+.glance dd{margin:0;color:var(--er-ink);font-size:17px}
+@media (max-width:600px){.glance div{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 18px}}
 .resume-meta{color:var(--er-body)}
 .resume-meta strong{color:var(--er-ink)}
 </style>
 <section class="er-tint" id="resume">
   <div class="er-section" style="padding-top:72px;padding-bottom:72px">
     <div class="resume-row">
-      <div style="display:grid;gap:10px">
-        <span class="er-eyebrow er-eyebrow--red">Resume</span>
-        <h2 class="er-h2">My resume</h2>
-        <p class="resume-meta"><strong>Last updated <span id="r-date"></span></strong> <span id="r-age"></span></p>
+      <div style="display:grid;gap:22px;justify-items:start">
+        <div style="display:grid;gap:10px">
+          <span class="er-eyebrow er-eyebrow--red">Resume</span>
+          <h2 class="er-h2">My resume</h2>
+          <p class="resume-meta"><strong>Last updated <span id="r-date"></span></strong> <span id="r-age"></span></p>
+        </div>
+        <div style="display:grid;gap:8px;justify-items:start">
+          <a class="er-btn er-btn--red" id="r-pdf" href="#resume">Download PDF</a>
+          <p id="r-note" class="resume-meta" style="font-size:15px"></p>
+        </div>
       </div>
-      <div style="display:grid;gap:8px;justify-items:start">
-        <a class="er-btn er-btn--red" id="r-pdf" href="#resume">Download PDF</a>
-        <p id="r-note" class="resume-meta" style="font-size:15px"></p>
-      </div>
+      <dl class="glance" aria-label="Resume at a glance">
+        <div><dt>Studying</dt><dd>BASc Engineering at UBC, heading for Computer Engineering</dd></div>
+        <div><dt>Design team</dt><dd>Okanagan Marine Robotics, electrical subteam</dd></div>
+        <div><dt>Work</dt><dd>Program Leader, Green Shack (Summer 2026)</dd></div>
+        <div><dt>Skills</dt><dd>Python, C++, Altium, PCB design, Arduino</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -234,7 +249,7 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 <style>
 .er-contact-body{padding-top:120px;padding-bottom:120px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
 @media (max-width:600px){.er-contact .er-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}.er-contact .er-btn{width:100%}}
-.er-footer{background:var(--er-red-dark);color:var(--er-white);padding:22px 40px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:15px}
+.er-footer{background:var(--er-red-dark);color:var(--er-white);padding:22px max(40px,calc((100% - var(--er-max))/2 + 40px));display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:15px}
 </style>
 <section class="er-contact" id="contact">
   <canvas class="er-plexus" aria-hidden="true"></canvas>
@@ -250,6 +265,7 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
     <p style="font-size:17px" id="c-email-text">masi.holdsworth@gmail.com</p>
   </div>
 </section>
+<style>@media (max-width:600px){.er-footer{padding-left:20px;padding-right:20px}}</style>
 <footer class="er-footer"><span>Nathan Holdsworth · Kelowna, BC</span><span>ePortfolio · December 2026</span></footer>
 
 <style>
@@ -299,7 +315,7 @@ const PORTFOLIO = {
     { id:"leak-sensor", slot:"OKMR design team", icon:"pcb", date:"In progress",
       title:"Leak sensor PCB for an underwater robot",
       summary:"I'm designing the circuit board that tells Okanagan Marine Robotics' sub when water gets inside.",
-      skills:["PCB design","Altium","C++","Embedded systems"], image:"leak-sensor-card.jpg", links:[],
+      skills:["PCB design","Altium","C++","Embedded systems"], image:"leak-sensor-card.jpg", pos:"44% 50%", links:[],
       gallery:[{src:"leak-sensor-pcb.jpg", alt:"3D render of a green circuit board labelled Leak Sensor, with connectors J1 and P1, chip U1 and resistors R1 to R8", caption:"3D render of my leak sensor board layout, November 2026."}],
       situation:"Okanagan Marine Robotics builds an autonomous underwater vehicle. If water gets into the hull it can destroy the electronics, so the sub needs a sensor that catches a leak early.",
       did:"I joined the electrical subteam with no PCB experience and took on the leak sensor board. I'm learning Altium through Altium's Intro to Embedded Systems course and C++ for the firmware, and testing ideas on an Arduino UNO R4 with a multimeter. I also contact sponsors for the team.",
@@ -705,7 +721,7 @@ window.addEventListener("hashchange",fromHash); fromHash();
 </script>
 <script>
 createPlexus(document.querySelector('.er-hero .er-plexus'), [{fx:0,fy:0.42,rx:0.72,ry:0.26},{fx:1,fy:0.9,rx:0.74,ry:0.32}], {density:1,speed:0.6,remeasureOnScroll:true});
-createPlexus(document.querySelector('.er-contact .er-plexus'), [{fx:0,fy:0.5,rx:0.35,ry:0.4},{fx:1,fy:0.45,rx:0.35,ry:0.4}], {density:1,speed:0.6});
+createPlexus(document.querySelector('.er-contact .er-plexus'), innerWidth<600?[{fx:0,fy:0.5,rx:0.1,ry:0.42},{fx:1,fy:0.2,rx:0.12,ry:0.2}]:[{fx:0,fy:0.5,rx:0.35,ry:0.4},{fx:1,fy:0.45,rx:0.35,ry:0.4}], {density:1,speed:0.6,remeasureOnScroll:true});
 </script>
 <style>
 .reveal{--d:28px;opacity:0;transform:translateY(calc(var(--d) * var(--dir,1)));transition:opacity .6s ease,transform .6s ease}
