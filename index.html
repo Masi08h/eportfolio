@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nathan Holdsworth ePortfolio</title>
+<title>Nathan Holdsworth · Portfolio</title>
 <meta name="description" content="First-year engineering student at UBC heading into Computer Engineering. Leak sensor PCB for Okanagan Marine Robotics, BC Hacks, APSC 169 and more.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#A6192E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nathan Holdsworth ePortfolio">
+<meta property="og:title" content="Nathan Holdsworth · Portfolio">
 <meta property="og:description" content="First-year engineering student at UBC heading into Computer Engineering. Projects, experience and what I learned.">
 <meta property="og:url" content="https://masi08h.github.io/eportfolio/">
 <meta property="og:image" content="https://masi08h.github.io/eportfolio/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nathan Holdsworth ePortfolio header: red banner with his name, intro and photo">
+<meta property="og:image:alt" content="Nathan Holdsworth portfolio header: red banner with his name, intro and photo">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,7 +120,7 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
   <nav class="er-nav" aria-label="Main">
     <a class="er-lockup" href="#top">
       <span class="er-monogram" id="h-mono">NH</span>
-      <span><strong id="h-name-small">Nathan Holdsworth</strong><br>ePortfolio</span>
+      <span><strong id="h-name-small">Nathan Holdsworth</strong><br>Portfolio</span>
     </a>
     <div class="er-nav-links">
       <a href="#work">Work</a>
@@ -223,9 +223,10 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
 </section>
 
 <style>
-.resume-row{display:grid;grid-template-columns:auto auto;justify-content:start;grid-template-rows:auto 1fr;column-gap:96px;row-gap:22px;align-items:start}
+.resume-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:64px;row-gap:22px;align-content:center;align-items:start}
 .resume-row>div:not(.resume-thumb){grid-column:1}
-.resume-thumb{grid-column:2;grid-row:1 / span 2;justify-self:start;display:block;width:300px;max-width:100%;border:1px solid var(--er-line);border-radius:4px;background:#fff;box-shadow:0 10px 28px rgba(35,31,32,.12);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.resume-row>div:first-child{align-self:end}
+.resume-thumb{grid-column:2;grid-row:1 / span 2;justify-self:center;align-self:center;display:block;width:400px;max-width:100%;border:1px solid var(--er-line);border-radius:4px;background:#fff;box-shadow:0 10px 28px rgba(35,31,32,.12);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
 .resume-thumb img{display:block;width:100%;height:auto}
 @media (hover:hover){.resume-thumb:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(35,31,32,.18)}}
 .resume-thumb:focus-visible{outline:3px solid var(--er-red);outline-offset:3px}
@@ -270,7 +271,7 @@ dialog{scrollbar-color:var(--er-red) var(--er-white)}
   </div>
 </section>
 <style>@media (max-width:600px){.er-footer{padding-left:20px;padding-right:20px}}</style>
-<footer class="er-footer"><span>Nathan Holdsworth · Kelowna, BC</span><span>ePortfolio · December 2026</span></footer>
+<footer class="er-footer"><span>Nathan Holdsworth · Kelowna, BC</span><span>Updated December 2026</span></footer>
 
 <style>
 dialog{width:min(780px,calc(100% - 24px));max-height:calc(100% - 48px);padding:0;border:0;border-radius:4px;background:var(--er-white);color:var(--er-ink);box-shadow:0 24px 60px rgba(35,31,32,.25)}
@@ -290,6 +291,12 @@ dialog::backdrop{background:rgba(35,31,32,.55)}
 .yt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:220px;border-radius:4px;background:linear-gradient(135deg,var(--er-red-dark),var(--er-red-bright));color:#fff;font-weight:700;font-size:20px}.yt svg{width:64px;height:64px;fill:none;stroke:#fff;stroke-width:2}.yt:hover{filter:brightness(1.08)}.yt.has-thumb{position:relative;min-height:0;background:#000;overflow:hidden}.yt.has-thumb img{display:block;width:100%;height:auto}.yt.has-thumb svg{position:absolute;left:18px;bottom:18px;width:64px;height:64px;stroke:#fff;fill:rgba(166,25,46,.85)}.yt.has-thumb svg path{fill:#fff}
 .ill{height:240px;display:grid;place-items:center;border-radius:4px;background:linear-gradient(135deg,var(--er-red-dark),var(--er-red-bright))}.ill svg{height:75%;width:auto;stroke:#fff;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .ent{margin-top:34px;scroll-margin-top:120px}
+.readmore{margin-top:14px}
+.readmore summary{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--er-red);cursor:pointer;list-style:none}
+.readmore summary::-webkit-details-marker{display:none}
+.readmore summary::after{content:"+";margin-left:8px;font-size:20px;line-height:1}
+.readmore[open] summary::after{content:"−"}
+.readmore summary:focus-visible{outline:3px solid var(--er-red);outline-offset:3px}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:18px;border-top:1px solid var(--er-line)}
 .jump button{font:inherit;font-size:15px;font-weight:700;color:var(--er-red);background:var(--er-chip);border:0;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;transition:background .2s ease,color .2s ease}
 @media (hover:hover){.jump button:hover{background:var(--er-red);color:var(--er-white)}}
@@ -357,7 +364,7 @@ const PORTFOLIO = {
     { id:"apsc-169", slot:"APSC 169", icon:"play", date:"Fall 2026",
       title:"UV light filter for rainwater",
       summary:"A UV-C filter that makes stored rainwater safe to drink. I built our decision matrix, risk assessment and schedules, and narrated and edited our video.",
-      skills:["Decision matrix","Risk assessment","Critical path","Video production"], image:"uv-test.jpg", fit:"contain", bg:"#8e232a", links:[],
+      skills:["UV-C","Prototyping","Risk assessment","Video"], image:"uv-test.jpg", fit:"contain", bg:"#8e232a", links:[],
       gallery:[],
       situation:"Our team of five took the A1 Water Resilience challenge. We designed a UV-C filter that treats rainwater a household has already collected, so homes off city water can drink it safely.",
       did:"I built our weighted decision matrix, the risk assessment and both Gantt charts, and I narrated and edited our final video. The full breakdown is below.",
@@ -669,7 +676,6 @@ const para=(t,title,hint)=>t?`<p>${esc(t)}</p>`:slot(title,hint);
 function renderEntry(e){
   const n=e.need||{}, ideas=e.ideas||{}, rf=e.reflection||{};
   let h="";
-  h+=`<nav class="jump" aria-label="Jump to a section">${[["ent-problem","Problem"],["ent-ideas","Ideas"],["ent-iter","Iterations"],["ent-mine","My part"],["ent-refl","Reflection"],["ent-team","Team video"]].map(([i,t])=>`<button type="button" data-jump="${i}">${t}</button>`).join("")}</nav>`;
   h+=`<section class="ent" id="ent-problem"><h3>The problem</h3>${para(n.text,"Need statement",EH.need)}${n.list&&n.list.length?`<div class="lbl">Design requirements</div><ul class="req">${n.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</section>`;
   h+=`<section class="ent" id="ent-ideas"><h3>Ideas we considered</h3>${para(ideas.text,"Ideation","How you came up with ideas and narrowed them down.")}${figs(ideas.images)}`+
      (ideas.table?`<table class="mtable"><caption>${esc(ideas.table.caption||"")}</caption><thead><tr>${ideas.table.head.map(x=>`<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${ideas.table.rows.map(rw=>`<tr${/UV/.test(rw[0])?' class="hl"':""}>${rw.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:"")+
@@ -677,8 +683,7 @@ function renderEntry(e){
   h+=`<section class="ent" id="ent-iter"><h3>Design iterations</h3>${(e.iterations||[]).map(it=>`<h4>${esc(it.name)}</h4>${para(it.text,"What you tried","What this version was and why you made it.")}${it.result?`<div class="res">${esc(it.result)}</div>`:""}${figs(it.images)}`).join("")}${e.limits?`<h4>Limits and next steps</h4><p>${esc(e.limits)}</p>`:""}</section>`;
   h+=`<section class="ent" id="ent-mine"><h3>My contribution</h3>${e.contribution&&e.contribution.length?`<dl class="contrib">${e.contribution.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join("")}</dl>`:slot("Your part","List what you personally did.")}</section>`;
   const id=ytId(rf.video);
-  h+=`<section class="ent" id="ent-refl"><h3>Reflection</h3>${id?`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="My reflection video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:slot("Reflection video",EH.video)}`+(["what","sowhat","nowwhat","gap"].some(k=>rf[k])?`<div class="lbl">Summary of the video</div>`:"")+
-     [["What","what"],["So what","sowhat"],["Now what","nowwhat"],["Information gap","gap"]].map(([t,k])=>rf[k]?`<h4>${t}</h4><p>${esc(rf[k])}</p>`:slot(t,EH[k])).join("")+`</section>`;
+  h+=`<section class="ent" id="ent-refl"><h3>Reflection</h3>${id?`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="My reflection video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:slot("Reflection video",EH.video)}`+(()=>{const ps=["what","sowhat","nowwhat","gap"].filter(k=>rf[k]).map(k=>`<p>${esc(rf[k])}</p>`).join("");return ps?`<details class="readmore"><summary>Read the written version</summary>${ps}</details>`:"";})()+`</section>`;
   const tv=ytId(e.teamVideo);
   h+=`<section class="ent" id="ent-team"><h3>Our team's final video</h3>${tv?`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${tv}" title="Our team's final pitch video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="cap-note">Our final pitch video, which I narrated and edited.</p>`:slot("Team video","Paste the YouTube link into entry.teamVideo.")}</section>`;
   return h;
