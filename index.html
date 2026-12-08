@@ -289,7 +289,12 @@ dialog::backdrop{background:rgba(35,31,32,.55)}
 .fig{margin:22px 0 0}.fig img,.fig video{display:block;width:auto;max-width:100%;max-height:460px;margin:0 auto;height:auto;border-radius:4px;border:1px solid var(--er-line);background:#eee}.fig figcaption{margin-top:8px;font-size:15px;color:var(--er-muted)}
 .yt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:220px;border-radius:4px;background:linear-gradient(135deg,var(--er-red-dark),var(--er-red-bright));color:#fff;font-weight:700;font-size:20px}.yt svg{width:64px;height:64px;fill:none;stroke:#fff;stroke-width:2}.yt:hover{filter:brightness(1.08)}.yt.has-thumb{position:relative;min-height:0;background:#000;overflow:hidden}.yt.has-thumb img{display:block;width:100%;height:auto}.yt.has-thumb svg{position:absolute;left:18px;bottom:18px;width:64px;height:64px;stroke:#fff;fill:rgba(166,25,46,.85)}.yt.has-thumb svg path{fill:#fff}
 .ill{height:240px;display:grid;place-items:center;border-radius:4px;background:linear-gradient(135deg,var(--er-red-dark),var(--er-red-bright))}.ill svg{height:75%;width:auto;stroke:#fff;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.ent{margin-top:34px}
+.ent{margin-top:34px;scroll-margin-top:120px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:18px;border-top:1px solid var(--er-line)}
+.jump button{font:inherit;font-size:15px;font-weight:700;color:var(--er-red);background:var(--er-chip);border:0;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;transition:background .2s ease,color .2s ease}
+@media (hover:hover){.jump button:hover{background:var(--er-red);color:var(--er-white)}}
+.jump button:focus-visible{outline:3px solid var(--er-red);outline-offset:2px}
+.ent .lbl+h4{margin-top:10px}
 .ent h3{font-size:22px;font-weight:800;line-height:1.2;padding-bottom:8px;border-bottom:1px solid var(--er-line);margin-bottom:14px}
 .ent h4{font-size:18px;font-weight:700;margin:22px 0 6px}
 .ent p{color:var(--er-body);margin-top:10px}
@@ -436,22 +441,12 @@ const PORTFOLIO = {
                 "src": "uv-cad-dims.png",
                 "alt": "Dimensioned top view of the chamber showing its length, width and the lamp's position.",
                 "caption": "Dimensioned top view, with water flowing left to right."
-              },
-              {
-                "src": "uv-cad-front.png",
-                "alt": "Front view: two circles for the tube wall with a rectangle for the lamp in the middle.",
-                "caption": "Front view: the gap between the lamp and the tube wall."
-              },
-              {
-                "src": "uv-cad-top.png",
-                "alt": "Side view of the lamp and its mounting line.",
-                "caption": "Lamp and mount."
               }
             ]
           },
           {
             "name": "Prototype 3: a lamp inside a pipe",
-            "text": "We put a 254 nm UV-C lamp inside a plastic pipe, using the sizes from the CAD model, so water is treated as it passes the lamp. The pipe also keeps the UV light contained. Our $100 budget limited which lamps we could buy, and our riskiest assumption was that a lamp this size would slow the flow.",
+            "text": "We put a 254 nm UV-C lamp inside a PVC pipe, using the sizes from the CAD model, so water is treated as it passes the lamp. The pipe also keeps the UV light contained. Our $100 budget limited which lamps we could buy, and our riskiest assumption was that a lamp this size would slow the flow.",
             "result": "It shows the layout works physically. Measuring how well it disinfects flowing water is the next step.",
             "images": [
               {
@@ -461,7 +456,7 @@ const PORTFOLIO = {
               },
               {
                 "src": "uv-proto-pipe.jpg",
-                "alt": "A black plastic pipe about the length of a forearm lying on carpet, with the lamp's cable coming out one end.",
+                "alt": "A black PVC pipe about the length of a forearm lying on carpet, with the lamp's cable coming out one end.",
                 "caption": "The finished prototype. The lamp's cable runs out one end."
               }
             ]
@@ -674,19 +669,23 @@ const para=(t,title,hint)=>t?`<p>${esc(t)}</p>`:slot(title,hint);
 function renderEntry(e){
   const n=e.need||{}, ideas=e.ideas||{}, rf=e.reflection||{};
   let h="";
-  h+=`<section class="ent"><h3>The problem</h3>${para(n.text,"Need statement",EH.need)}${n.list&&n.list.length?`<div class="lbl">Design requirements</div><ul class="req">${n.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</section>`;
-  h+=`<section class="ent"><h3>Ideas we considered</h3>${para(ideas.text,"Ideation","How you came up with ideas and narrowed them down.")}${figs(ideas.images)}`+
+  h+=`<nav class="jump" aria-label="Jump to a section">${[["ent-problem","Problem"],["ent-ideas","Ideas"],["ent-iter","Iterations"],["ent-mine","My part"],["ent-refl","Reflection"],["ent-team","Team video"]].map(([i,t])=>`<button type="button" data-jump="${i}">${t}</button>`).join("")}</nav>`;
+  h+=`<section class="ent" id="ent-problem"><h3>The problem</h3>${para(n.text,"Need statement",EH.need)}${n.list&&n.list.length?`<div class="lbl">Design requirements</div><ul class="req">${n.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</section>`;
+  h+=`<section class="ent" id="ent-ideas"><h3>Ideas we considered</h3>${para(ideas.text,"Ideation","How you came up with ideas and narrowed them down.")}${figs(ideas.images)}`+
      (ideas.table?`<table class="mtable"><caption>${esc(ideas.table.caption||"")}</caption><thead><tr>${ideas.table.head.map(x=>`<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${ideas.table.rows.map(rw=>`<tr${/UV/.test(rw[0])?' class="hl"':""}>${rw.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:"")+
      (ideas.after?`<p>${esc(ideas.after)}</p>`:"")+`</section>`;
-  h+=`<section class="ent"><h3>Design iterations</h3>${(e.iterations||[]).map(it=>`<h4>${esc(it.name)}</h4>${para(it.text,"What you tried","What this version was and why you made it.")}${it.result?`<div class="res">${esc(it.result)}</div>`:""}${figs(it.images)}`).join("")}${e.limits?`<h4>Limits and next steps</h4><p>${esc(e.limits)}</p>`:""}</section>`;
-  h+=`<section class="ent"><h3>My contribution</h3>${e.contribution&&e.contribution.length?`<dl class="contrib">${e.contribution.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join("")}</dl>`:slot("Your part","List what you personally did.")}</section>`;
+  h+=`<section class="ent" id="ent-iter"><h3>Design iterations</h3>${(e.iterations||[]).map(it=>`<h4>${esc(it.name)}</h4>${para(it.text,"What you tried","What this version was and why you made it.")}${it.result?`<div class="res">${esc(it.result)}</div>`:""}${figs(it.images)}`).join("")}${e.limits?`<h4>Limits and next steps</h4><p>${esc(e.limits)}</p>`:""}</section>`;
+  h+=`<section class="ent" id="ent-mine"><h3>My contribution</h3>${e.contribution&&e.contribution.length?`<dl class="contrib">${e.contribution.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join("")}</dl>`:slot("Your part","List what you personally did.")}</section>`;
   const id=ytId(rf.video);
-  h+=`<section class="ent"><h3>Reflection</h3>${id?`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="My reflection video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:slot("Reflection video",EH.video)}`+
+  h+=`<section class="ent" id="ent-refl"><h3>Reflection</h3>${id?`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="My reflection video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:slot("Reflection video",EH.video)}`+(["what","sowhat","nowwhat","gap"].some(k=>rf[k])?`<div class="lbl">Summary of the video</div>`:"")+
      [["What","what"],["So what","sowhat"],["Now what","nowwhat"],["Information gap","gap"]].map(([t,k])=>rf[k]?`<h4>${t}</h4><p>${esc(rf[k])}</p>`:slot(t,EH[k])).join("")+`</section>`;
   const tv=ytId(e.teamVideo);
-  h+=`<section class="ent"><h3>Our team's final video</h3>${tv?`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${tv}" title="Our team's final pitch video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="cap-note">Our final pitch video, which I narrated and edited.</p>`:slot("Team video","Paste the YouTube link into entry.teamVideo.")}</section>`;
+  h+=`<section class="ent" id="ent-team"><h3>Our team's final video</h3>${tv?`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${tv}" title="Our team's final pitch video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="cap-note">Our final pitch video, which I narrated and edited.</p>`:slot("Team video","Paste the YouTube link into entry.teamVideo.")}</section>`;
   return h;
 }
+
+/* jump links inside the project entry */
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-jump]");if(!b)return;const t=document.getElementById(b.dataset.jump);if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});const h=t.querySelector("h3");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}});
 
 /* story dialog */
 const dlg=$("dlg"); let opener=null;
